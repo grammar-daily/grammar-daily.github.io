@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terms of use · Grammar Daily</title>
@@ -97,7 +97,7 @@ function put(v,age){document.cookie=CK+'='+v+'; Max-Age='+age+'; Path=/; SameSit
 function rid(){var c=window.crypto,a,s='',i;if(!c||!c.getRandomValues)return'';a=new Uint8Array(12);c.getRandomValues(a);for(i=0;i<12;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
 function post(path,body){try{fetch(U+path,{method:'POST',keepalive:true,credentials:'omit',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(function(){});}catch(e){}}
 function pg(){var p=location.pathname.split('/').pop();return /^[A-Za-z0-9._-]{1,40}$/.test(p)?p:'/';}
-var RT=/^(home|calendar|words|mistakes|backup|account|premium|speak|cards|verbs|quiz|read|unit|sec)(?:-|$)/;
+var RT=/^(home|calendar|words|mistakes|backup|account|premium|speak|cards|verbs|quiz|read|unit|sec|level|speed|teach|class|how)(?:-|$)/;
 function rt(){if(pg()!=='app.html')return null;return(RT.exec((location.hash||'#home').slice(1))||[0,'other'])[1];}
 function md(){try{return(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?'installed':'web';}catch(e){return'web';}}
 function lg(){var l=navigator.language||'';return /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/.test(l)?l:null;}

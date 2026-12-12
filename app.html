@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-B2RzuFiP4RBDk+HDxDepodzJP2ojX1WaauxRsWAI1bk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-SXdqty1orAwggMBPtWiayG6fGYRBuKIAaNuJpbBepXU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -317,7 +317,7 @@ function put(v,age){document.cookie=CK+'='+v+'; Max-Age='+age+'; Path=/; SameSit
 function rid(){var c=window.crypto,a,s='',i;if(!c||!c.getRandomValues)return'';a=new Uint8Array(12);c.getRandomValues(a);for(i=0;i<12;i++)s+=('0'+a[i].toString(16)).slice(-2);return s;}
 function post(path,body){try{fetch(U+path,{method:'POST',keepalive:true,credentials:'omit',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(function(){});}catch(e){}}
 function pg(){var p=location.pathname.split('/').pop();return /^[A-Za-z0-9._-]{1,40}$/.test(p)?p:'/';}
-var RT=/^(home|calendar|words|mistakes|backup|account|premium|speak|cards|verbs|quiz|read|unit|sec)(?:-|$)/;
+var RT=/^(home|calendar|words|mistakes|backup|account|premium|speak|cards|verbs|quiz|read|unit|sec|level|speed|teach|class|how)(?:-|$)/;
 function rt(){if(pg()!=='app.html')return null;return(RT.exec((location.hash||'#home').slice(1))||[0,'other'])[1];}
 function md(){try{return(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?'installed':'web';}catch(e){return'web';}}
 function lg(){var l=navigator.language||'';return /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,2}$/.test(l)?l:null;}
@@ -646,6 +646,7 @@ function bestStreak(){
   ks.forEach(k=>{const r=P.days[k];if(r.s>=(r.g||P.goal)*60){cur=(prev&&addDays(prev,1)===k)?cur+1:1;best=Math.max(best,cur);prev=k;}else{cur=0;prev=null;}});
   return best;
 }
+const MON_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function calGrid(y,m,mini){
   const first=new Date(y,m,1),lead=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),tk=today();
   let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dow">'+d+'</div>').join('');
@@ -656,7 +657,7 @@ function calGrid(y,m,mini){
     if(k>tk)cls+=' future';else if(s>=g*60)cls+=' met';else if(k===tk)cls+=' ';else if(k>=P.start)cls+=s>0?' part':' miss';else cls+=' pre';
     if(k===tk)cls+=' today';if(!mini&&k===S.selDay)cls+=' sel';
     const lab=(k>tk||(k<P.start&&!s))?'':(s>0&&mins===0?'&lt;1m':mins+'m');
-    h+='<button class="'+cls+'" data-day="'+k+'" aria-label="'+d+(lab?' '+lab:'')+', '+k+', '+mins+' minutes">'+d+'<span class="mm">'+lab+'</span></button>';
+    h+='<button class="'+cls+'" data-day="'+k+'" aria-label="'+d+' '+MON_L[m]+(k>tk?'':', '+(s>0&&mins===0?'less than 1 minute':mins===1?'1 minute':mins+' minutes'))+(k===tk?', today':'')+'">'+d+'<span class="mm">'+lab+'</span></button>';
   }
   return '<div class="cal'+(mini?'':'')+'">'+h+'</div>';
 }
@@ -670,8 +671,7 @@ function viewHome(){
   '<section class="hero"><div class="hero-in"><div class="ringbig'+(r.s>=g*60?' done':'')+'" id="ringbig"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="'+(2*Math.PI*52).toFixed(1)+'" stroke-dashoffset="'+(2*Math.PI*52*(1-f)).toFixed(1)+'"/></svg><b><span class="n">'+Math.floor(r.s/60)+'</span><small>of '+g+' min</small></b></div>'+
   '<div class="hero-text"><div class="eyebrow">'+esc(dateStr)+'</div><h1><span class="hl">'+g+' minutes</span> a day</h1><p><span id="todayTxt">'+Math.floor(r.s/60)+' of '+g+' minutes done today</span>. Streak: <b>'+streak()+'</b> day'+(streak()===1?'':'s')+'. The timer counts while you click, tap, type or scroll, and pauses after one idle minute.</p><div class="row"><a class="btn light" href="#cards-today">Start today\'s review</a><a class="btn ghost" href="#calendar">Open calendar</a></div></div>'+
   '<div class="notes" aria-hidden="true"><div class="note n1">She <u>works</u> in a bank.</div><div class="note n2">I <u>have been</u> here since six.</div><div class="note n3">They <u>were</u> late.</div></div></div></section>'+
-  '<section class="panel tip"><div class="sbar"><span><b>New here?</b> Take the two-minute tour: what each button does and how to study.</span><a class="btn sm primary" href="#how">How to use</a></div></section>'+
-  (learnedN?'':'<section class="panel tip"><div class="sbar"><span><b>Not sure where to start?</b> Ten quick questions show you which lesson fits your level.</span><a class="btn sm primary" href="#level">Level test</a></div></section>')+
+  (learnedN?'':'<section class="panel tip"><div class="sbar"><span><b>New here?</b> Ten quick questions show which lesson fits your level, and the two-minute tour shows what each button does.</span><span class="row"><a class="btn sm primary" href="#level">Level test</a><a class="btn sm" href="#how">How to use</a></span></div></section>')+
   sodPanel()+
   '<section class="panel"><h2>Today\'s plan</h2><ol class="plan">'+
   '<li><span><b>Review cards.</b> '+due+' due, plus a few new ones.</span><a class="btn sm" href="#cards-today">Review</a></li>'+
@@ -685,7 +685,7 @@ function viewHome(){
   '<section class="panel"><div class="sbar"><h2 style="margin:0">'+esc(mon)+'</h2><a class="btn sm" href="#calendar">Full calendar</a></div><div class="mini-cal" style="margin-top:12px">'+calGrid(now.getFullYear(),now.getMonth(),true)+'</div></section>'+
   '<section><div class="sbar" style="margin-bottom:10px"><h2 style="margin:0">All modules</h2><span class="muted">'+learnedN+' of '+totalU+' lessons learned</span></div><div class="grid">'+
   D.sections.map(sec=>{const n=sec.units.filter(u=>P.learned[u]).length;return '<a class="tile hue" style="--h:'+hueOf(sec.slug)+'" href="#sec-'+sec.slug+'"><span class="tb">'+esc(rangeLabel(sec))+' &middot; '+esc(sec.level)+'</span><h3>'+esc(sec.name)+'</h3><div class="bar"><i style="width:'+pct(n,sec.units.length)+'%"></i></div><span class="muted">'+(sec.prem&&!isPro()?'Premium: '+sec.units.length+' lessons':n+' of '+sec.units.length+' learned')+'</span></a>';}).join('')+'</div></section>'+
-  '<p class="muted">New here? Open <a href="#how">How to use</a> for a quick tour. Every lesson is a short summary written for this site. Your progress is saved on this device: see <a href="#backup">Backup &amp; install</a> to keep a copy.</p></div>';
+  '<p class="muted">Every lesson is a short summary written for this site. Your progress is saved on this device: see <a href="#backup">Backup &amp; install</a> to keep a copy.</p></div>';
 }
 function viewSec(slug){
   const sec=D.sections.find(s=>s.slug===slug);if(!sec)return viewHome();
@@ -901,7 +901,7 @@ document.addEventListener('gdstats',()=>{if(location.hash==='#backup')route(true
 function privacyPanel(){
   const row=(name,k,what)=>'<li style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>'+name+'.</b> '+what+' <span class="muted">'+(hasConsent(k)?'You allowed this.':'Not allowed yet: the app asks the first time you use it.')+'</span></span>'+(hasConsent(k)?'<button class="btn sm" data-act="cons-off" data-k="'+k+'">Take back my permission</button>':'')+'</li>';
   return '<section class="panel"><h2>Privacy choices</h2><p class="muted">Grammar Daily counts visits only if you say yes. The translator and speaking tools send something elsewhere, so they ask first.</p><ul class="exs">'+statsRow()+
-  row('Translator','tr','Sends the text you type to MyMemory.')+row('Say it back (Premium)','sp','Uses your browser\'s speech recognition.')+'</ul>'+
+  row('Translator','tr','Sends the word, sentence or lesson rule you choose to MyMemory.')+row('Say it back (Premium)','sp','Uses your browser\'s speech recognition.')+'</ul>'+
   '<p style="margin:12px 0 0"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refund.html">Refunds</a> &middot; <a href="cookies.html">Cookies and storage</a> &middot; <a href="licenses.html">Licences</a> &middot; <a href="accessibility.html">Accessibility</a></p></section>';
 }
 document.addEventListener('click',e=>{
@@ -979,8 +979,8 @@ function importFile(file){
 function viewHow(){
   const go=(href,txt)=>'<a class="btn sm" href="'+href+'">'+txt+'</a>';
   return '<div class="wrap"><div><h1>How to use Grammar Daily</h1><p class="muted" style="margin-top:8px">A two-minute tour. You do not have to read everything: pick the part you need.</p></div>'+
-  '<section class="panel"><h2>A good day: 20 minutes</h2><ol class="plan">'+
-  '<li><span><b>Look at the ring on Home.</b> It fills as you study. The goal is 20 minutes a day, and the timer counts while you click, tap or scroll.</span>'+go('#home','Home')+'</li>'+
+  '<section class="panel"><h2>A good day: '+P.goal+' minutes</h2><ol class="plan">'+
+  '<li><span><b>Look at the ring on Home.</b> It fills as you study. Your goal is '+P.goal+' minutes a day (you can change it on the Study calendar page), and the timer counts while you click, tap or scroll.</span>'+go('#home','Home')+'</li>'+
   '<li><span><b>Review your flashcards.</b> Start with Today\'s review. It shows the cards that are due.</span>'+go('#cards-today','Review')+'</li>'+
   '<li><span><b>Read one lesson.</b> Open any lesson. You do not have to go in order.</span>'+go('#home','Pick a lesson')+'</li>'+
   '<li><span><b>Read and listen.</b> A short text with questions, to practise what you learned.</span>'+go('#read','Read')+'</li>'+
@@ -1240,8 +1240,11 @@ function teachBar(){
   return '<p style="margin:0 0 10px"><b>'+n+'</b> lesson'+(n===1?'':'s')+' picked.</p>'+
   (n?'<label for="teachLink" class="vh">Link for students</label><input class="fin" id="teachLink" readonly value="'+esc(l)+'" style="margin-bottom:10px"><div class="row"><button class="btn primary" data-act="teachcopy">Copy the link</button>'+(navigator.share?'<button class="btn" data-act="teachshare">Share</button>':'')+'<a class="btn" href="#teach-print-'+esc(ids)+'">Print a worksheet</a><a class="btn" href="'+esc('#class-'+l.split('#class-')[1])+'">See the student page</a><button class="btn" data-act="teachclear">Clear</button></div>':'<p class="muted" style="margin:0">Tick the lessons below to make a link.</p>');
 }
+const TEAK='grammar-daily-teach';
+function teachLoad(){S.teach=new Set();try{const o=JSON.parse(localStorage.getItem(TEAK)||'null');if(o&&Array.isArray(o.ids)){o.ids.forEach(x=>{if(D.units[x])S.teach.add(String(x));});if(S.teachName==null&&typeof o.name==='string')S.teachName=o.name.slice(0,40);}}catch(e){}}
+function teachSave(){try{if((S.teach&&S.teach.size)||S.teachName)localStorage.setItem(TEAK,JSON.stringify({ids:[...(S.teach||[])],name:S.teachName||''}));else localStorage.removeItem(TEAK);}catch(e){}}
 function viewTeach(){
-  if(!S.teach)S.teach=new Set();
+  if(!S.teach)teachLoad();
   return '<div class="wrap"><div><h1>For teachers</h1><p class="muted" style="margin-top:8px">Pick lessons for your class and send one link. Students open it and see your list, with their own progress. Nobody needs an account, and you cannot see their answers: their progress stays on their own devices.</p></div>'+
   '<section class="panel"><h2>Your list</h2><div class="row" style="margin-bottom:12px"><label for="teachName">Class name (optional)</label><input class="fin" id="teachName" maxlength="40" value="'+esc(S.teachName||'')+'" placeholder="For example: Room 4" style="max-width:260px"></div><div id="teachBar">'+teachBar()+'</div></section>'+
   '<section class="panel"><h2>Lessons</h2>'+D.sections.filter(s=>!s.prem).map(s=>'<details class="tsec"><summary><b>'+esc(s.name)+'</b> <span class="muted">&middot; level '+esc(s.level)+' &middot; '+s.units.length+' lessons</span></summary><ul class="list" style="margin-top:8px">'+
@@ -1422,7 +1425,7 @@ function remTimes(){
   const f=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
   return {s:f(st),e:f(en)};
 }
-function icsEsc(x){return String(x).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+function icsEsc(x){return String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
 function icsFold(l){const out=[];while(l.length>74){out.push(l.slice(0,74));l=' '+l.slice(74);}out.push(l);return out.join('\r\n');}
 function remIcs(){
   const t=remTimes(),url=new URL('app.html#home',location.href).href,g=P.goal,d=new Date();
@@ -1605,11 +1608,13 @@ function applySettings(){
 }
 
 /* ---------- search ---------- */
+const PAGES=[['#level','Level test','level test placement which lesson start where to begin'],['#speed','Speed round','speed round right wrong timer game fast'],['#teach','For teachers','teacher teachers class classroom share list print worksheet'],['#how','How to use','how to use help guide tour start'],['#cards','Flashcards','flashcards cards review'],['#quiz','Check-ups','check-ups checkup quiz test'],['#read','Read and listen','read listen reading listening story'],['#verbs','Verbs','verbs irregular phrasal'],['#mistakes','Mistakes notebook','mistakes notebook errors wrong answers'],['#words','My words','my words vocabulary saved'],['#calendar','Study calendar','calendar streak days history'],['#backup','Backup and install','backup install export import settings offline app'],['#premium','Premium','premium plan price access code'],['#account','Account','account sign in log in email']];
 function search(q){
   q=q.trim().toLowerCase();const box=$('#results');
   if(q.length<2){box.hidden=true;return;}
   const terms=q.split(/\s+/);const hit=s=>terms.every(t=>s.includes(t));
   const out=[];
+  PAGES.forEach(pg=>{if(hit(pg[2]))out.push([pg[0],'Page',pg[1]]);});
   Object.keys(D.units).forEach(id=>{const u=D.units[id];if(hit((u.prem&&!isPro()?u.label+' '+u.title:u.label+' '+u.title+' '+u.t+' '+u.e.join(' ')).toLowerCase()))out.push(['#unit-'+id,u.label,u.title]);});
   D.irregular.forEach(g=>g.verbs.forEach(v=>{if(hit((v.base+' '+v.past+' '+v.pp+' '+v.ru).toLowerCase()))out.push(['#verbs-irr','Verb',v.base+', '+v.past+', '+v.pp+(v.ru?' ('+v.ru+')':''),'irr:'+v.base]);}));
   D.phrasal.forEach(r=>{if(hit((r.v+' '+r.mean).toLowerCase()))out.push(['#verbs-phrasal','Phrasal',r.v+': '+r.mean,'phrasal:'+r.v]);});
@@ -1680,7 +1685,7 @@ document.addEventListener('click',e=>{
     if(a==='spdagain'){clearInterval(S.spdTimer);S.spd=null;route();return;}
     if(a==='teachcopy'){teachCopy();return;}
     if(a==='teachshare'){const l=teachLink();if(l&&navigator.share)navigator.share({title:'Grammar Daily lessons',url:l}).catch(()=>{});return;}
-    if(a==='teachclear'){S.teach=new Set();route(true);return;}
+    if(a==='teachclear'){S.teach=new Set();teachSave();route(true);return;}
     if(a==='print'){window.print();return;}
     if(a==='sodshare'){sodShare();return;}
     if(a==='xlgo'){xlGo(el.dataset.id);return;}
@@ -1695,7 +1700,7 @@ document.addEventListener('click',e=>{
     if(a==='nudgex'){S.nudgeOff=true;const n=$('#nudge');if(n)n.remove();return;}
     if(a==='remics'){remSave();return;}
     if(a==='remgoogle'){remGoogle();return;}
-    if(a==='reset'){const sg=!!AU;if(confirm(sg?'Erase all your progress on this device and in your account? This cannot be undone.':'Erase all your progress on this device? This cannot be undone.')){(async()=>{if(sg&&!(await cloudErase())){toast('Could not erase the copy in your account. Check your connection and try again.');return;}P=defaults();saveLocal();applySettings();updateGoal();toast('Progress erased.');route(true);})();}return;}
+    if(a==='reset'){const sg=!!AU;if(confirm(sg?'Erase all your progress on this device and in your account? This cannot be undone.':'Erase all your progress on this device? This cannot be undone.')){(async()=>{if(sg&&!(await cloudErase())){toast('Could not erase the copy in your account. Check your connection and try again.');return;}P=defaults();saveLocal();S.teach=new Set();S.teachName='';try{localStorage.removeItem(TEAK);}catch(e){}applySettings();updateGoal();toast('Progress erased.');route(true);})();}return;}
     if(a==='tstart'){
       let pool=D.irregular.filter(g=>S.tcfg.groups.has(g.n)).reduce((x,g)=>x.concat(g.verbs),[]).filter(v=>!S.tcfg.book||v.core);
       if(!pool.length){toast('Pick at least one group.');return;}
@@ -1741,8 +1746,8 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='trForm'){e.preventDefault();trRun($('#trIn').value);return;}
   if(e.target.id==='addw'){e.preventDefault();const v=$('#neww').value.trim().toLowerCase().replace(/[^a-z'’-]/g,'').slice(0,40);if(v&&v!=='constructor'){P.words[v]=P.words[v]||{ctx:'',t:Date.now()};markDirty();route(true);}}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-tid]')){S.teach=S.teach||new Set();if(t.checked)S.teach.add(t.dataset.tid);else S.teach.delete(t.dataset.tid);const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='teachName'){S.teachName=t.value.slice(0,40);const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-tid]')){S.teach=S.teach||new Set();if(t.checked)S.teach.add(t.dataset.tid);else S.teach.delete(t.dataset.tid);teachSave();const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='teachName'){S.teachName=t.value.slice(0,40);teachSave();const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sec')){if(d.open)S.open.add(d.dataset.slug);else S.open.delete(d.dataset.slug);}},true);
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
@@ -2173,7 +2178,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
   navigator.serviceWorker.register('sw.js').then(r=>{try{r.update();}catch(e){}}).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!had||done)return;done=true;
-    const go=()=>{const a=document.activeElement;if((a&&/^(input|textarea)$/i.test(a.tagName)&&a.value)||/^#(quiz|cards)-/.test(location.hash)){setTimeout(go,8000);return;}try{flush();}catch(e){}location.reload();};
+    const go=()=>{const a=document.activeElement;if((a&&/^(input|textarea)$/i.test(a.tagName)&&a.value)||/^#(quiz-|cards-|read-|class-|teach|level|speed)/.test(location.hash)){setTimeout(go,8000);return;}try{flush();}catch(e){}location.reload();};
     go();
   });
 });
