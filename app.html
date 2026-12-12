@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-wU15M5PMk57G/dNcX6llQ00yQACsDZ3Ddrh2bhmxkME='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-efHdxmMjLFvyEeR68lm3w/UEAPTCzx19M2PyIYKnZMM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -678,7 +678,7 @@ function viewHome(){
   '<section class="panel"><div class="sbar"><h2 style="margin:0">'+esc(mon)+'</h2><a class="btn sm" href="#calendar">Full calendar</a></div><div class="mini-cal" style="margin-top:12px">'+calGrid(now.getFullYear(),now.getMonth(),true)+'</div></section>'+
   '<section><div class="sbar" style="margin-bottom:10px"><h2 style="margin:0">All modules</h2><span class="muted">'+learnedN+' of '+totalU+' lessons learned</span></div><div class="grid">'+
   D.sections.map(sec=>{const n=sec.units.filter(u=>P.learned[u]).length;return '<a class="tile hue" style="--h:'+hueOf(sec.slug)+'" href="#sec-'+sec.slug+'"><span class="tb">'+esc(rangeLabel(sec))+' &middot; '+esc(sec.level)+'</span><h3>'+esc(sec.name)+'</h3><div class="bar"><i style="width:'+pct(n,sec.units.length)+'%"></i></div><span class="muted">'+(sec.prem&&!isPro()?'Premium: '+sec.units.length+' lessons':n+' of '+sec.units.length+' learned')+'</span></a>';}).join('')+'</div></section>'+
-  '<p class="muted">Every lesson is a short summary written for this site. Your progress is saved on this device: see <a href="#backup">Backup &amp; install</a> to keep a copy.</p></div>';
+  '<p class="muted">New here? Open <a href="#how">How to use</a> for a quick tour. Every lesson is a short summary written for this site. Your progress is saved on this device: see <a href="#backup">Backup &amp; install</a> to keep a copy.</p></div>';
 }
 function viewSec(slug){
   const sec=D.sections.find(s=>s.slug===slug);if(!sec)return viewHome();
@@ -968,8 +968,57 @@ function importFile(file){
   fr.onload=()=>{let j;try{JSON.parse(fr.result);}catch(e){toast('That file is not a backup file.');return;}importText(fr.result);};
   fr.readAsText(file);
 }
+/* ---------- how to use ---------- */
+function viewHow(){
+  const go=(href,txt)=>'<a class="btn sm" href="'+href+'">'+txt+'</a>';
+  return '<div class="wrap"><div><h1>How to use Grammar Daily</h1><p class="muted" style="margin-top:8px">A two-minute tour. You do not have to read everything: pick the part you need.</p></div>'+
+  '<section class="panel"><h2>A good day: 20 minutes</h2><ol class="plan">'+
+  '<li><span><b>Look at the ring on Home.</b> It fills as you study. The goal is 20 minutes a day, and the timer counts while you click, tap or scroll.</span>'+go('#home','Home')+'</li>'+
+  '<li><span><b>Review your flashcards.</b> Start with Today\'s review. It shows the cards that are due.</span>'+go('#cards-today','Review')+'</li>'+
+  '<li><span><b>Read one lesson.</b> Open any lesson. You do not have to go in order.</span>'+go('#home','Pick a lesson')+'</li>'+
+  '<li><span><b>Read and listen.</b> A short text with questions, to practise what you learned.</span>'+go('#read','Read')+'</li>'+
+  '<li><span><b>Test yourself.</b> A short check-up. Questions you miss come back in your flashcards.</span>'+go('#quiz','Check-ups')+'</li></ol></section>'+
+  '<section class="panel"><h2>The menu on the left</h2><p class="muted">On a phone, tap the three-line button at the top left to open it. Tap any item to go there.</p><ul class="exs">'+
+  '<li><span><b>Home.</b> Today\'s plan, your calendar and all the lesson modules.</span></li>'+
+  '<li><span><b>Flashcards.</b> Review cards. The number is how many are due today.</span></li>'+
+  '<li><span><b>Read &amp; listen.</b> Short texts at levels A1, A2 and B1, with questions.</span></li>'+
+  '<li><span><b>Check-ups.</b> Type the missing words. Pick a module or a mixed check-up.</span></li>'+
+  '<li><span><b>Verbs.</b> Irregular verbs with sound, a verb test, phrasal verbs, prepositions and verb patterns.</span></li>'+
+  '<li><span><b>Calendar.</b> The days you studied. Tap a day to see what you did.</span></li>'+
+  '<li><span><b>My words.</b> Words you underlined, with a deck to practise them.</span></li>'+
+  '<li><span><b>Mistakes notebook, Say it back, Premium.</b> Extra tools. See the last section.</span></li>'+
+  '<li><span><b>Backup &amp; install.</b> Save your progress and put the site on your Home Screen.</span></li>'+
+  '<li><span><b>The modules below.</b> Every lesson, grouped by topic. Tap a module name to open it.</span></li></ul></section>'+
+  '<section class="panel"><h2>The bar at the top</h2><ul class="exs">'+
+  '<li><span><b>Search.</b> Type at least two letters to find a lesson, a verb, a phrasal verb or a preposition.</span></li>'+
+  '<li><span><b>Underline key words.</b> Turns the underlines in the lessons on or off.</span></li>'+
+  '<li><span><b>Voice speed.</b> Tap to change how fast words are read aloud: 0.7x, 0.85x, 1x or 1.2x.</span></li>'+
+  '<li><span><b>Translate.</b> Translates a word or sentence between English and Russian. The free plan has '+PRO.freeTr+' online translations a day.</span></li>'+
+  '<li><span><b>The 0 / 20 min ring.</b> Your time today. Tap it to open the calendar.</span></li>'+
+  '<li><span><b>Sign in.</b> If you see this button, you can sign in with Google to keep your progress in your account.</span></li></ul></section>'+
+  '<section class="panel"><h2>Inside a lesson</h2><ol class="steps">'+
+  '<li>Read <b>The rule</b>. Tap the speaker to hear it, or the slow button to hear it slowly.</li>'+
+  '<li>Read the <b>Examples</b>. Each one has its own sound button.</li>'+
+  '<li><b>Tap any word.</b> A small box opens. Listen, listen slowly, translate it, or choose Underline everywhere to save it in My words.</li>'+
+  '<li>Check <b>Common mistake</b> to see a wrong sentence next to the right one.</li>'+
+  '<li>Try <b>Quick practice</b>. Think of the answer, then tap the line to see it.</li>'+
+  '<li>Tap <b>Flashcards for this unit</b> to practise it, then tick <b>Mark this lesson as learned</b>.</li></ol></section>'+
+  '<section class="panel"><h2>How flashcards work</h2><ul class="exs">'+
+  '<li><span>Tap the card, or press Space, to show the answer.</span></li>'+
+  '<li><span><b>Again</b> if you missed it. The card comes back today.</span></li>'+
+  '<li><span><b>I knew it</b> if you were right. The card comes back after 1, 2, 4, 8 days and longer.</span></li>'+
+  '<li><span>On a computer: press 1 for Again, 2 for I knew it, and S to listen slowly.</span></li></ul></section>'+
+  '<section class="panel"><h2>Keep your progress safe</h2><ul class="exs">'+
+  '<li><span>Your progress is saved in this browser, on this device. Open <a href="#backup">Backup &amp; install</a> now and then and tap <b>Save backup file</b>.</span></li>'+
+  '<li><span>On a new phone, open Backup &amp; install and choose <b>Restore from a backup</b>.</span></li>'+
+  '<li><span><b>On iPhone:</b> open the site in Safari, tap Share, then <b>Add to Home Screen</b>. It opens like an app and works without internet.</span></li></ul><div class="row" style="margin-top:12px">'+go('#backup','Backup &amp; install')+'</div></section>'+
+  '<section class="panel"><h2>What is free, and what is Premium</h2><p class="muted">Lessons, flashcards, verbs, reading and your daily goal are free. The free plan has '+PRO.freeQuiz+' check-ups and '+PRO.freeTr+' online translations a day, and they come back tomorrow.</p><ul class="exs">'+
+  '<li><span><b>Mistakes notebook.</b> Saves the questions you miss and builds practice from only those.</span></li>'+
+  '<li><span><b>Say it back.</b> Read a sentence aloud and see which words came through clearly.</span></li>'+
+  '<li><span><b>Access code?</b> Enter it on the Premium page to unlock Premium.</span></li></ul><div class="row" style="margin-top:12px">'+go('#premium','See Premium')+'</div></section></div>';
+}
 function setTitle(h){
-  const T={cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
+  const T={how:'How to use',cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
   let t='';
   if(h.startsWith('unit-')&&D.units[h.slice(5)]){const u=D.units[h.slice(5)];t=u.label+': '+u.title;}
   else if(h.startsWith('sec-')){const m=D.sections.find(x=>x.slug===h.slice(4));if(m)t=m.name;}
@@ -1276,7 +1325,7 @@ function renderSide(){
   const cur=h.startsWith('unit-')?h.slice(5):null,curSec=h.startsWith('sec-')?h.slice(4):(cur&&D.units[cur]?D.units[cur].sec:null);
   const due=everyCard().filter(c=>isDue(c.id)).length;
   const pb=isPro()?'':' <span class="badge pr">Premium</span>';
-  const nav=[['home','Home'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['premium','Premium'],['backup','Backup &amp; install']];
+  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['premium','Premium'],['backup','Backup &amp; install']];
   $('#side').innerHTML='<div class="nav1">'+nav.map(n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>').join('')+'</div><div class="navhead">Lessons</div>'+
   D.sections.map(sec=>{const lk=sec.prem&&!isPro();const n=sec.units.filter(u=>P.learned[u]).length;const op=S.open.has(sec.slug)||sec.slug===curSec;
     return '<details class="sec hue" style="--h:'+hueOf(sec.slug)+'" data-slug="'+sec.slug+'"'+(op?' open':'')+'><summary><span class="nm"><i class="dot"></i>'+esc(sec.name)+'</span><span class="count">'+(lk?'Premium':n+'/'+sec.units.length)+'</span></summary><ul>'+(lk?'<li><a href="#sec-'+sec.slug+'"><span class="num"></span><span>See what is inside</span></a></li>':sec.units.map(id=>{const u=D.units[id];return '<li><a href="#unit-'+id+'"'+(id===cur?' aria-current="page"':'')+'><span class="num">'+esc(id)+'</span><span>'+esc(u.title)+'</span>'+(P.learned[id]?'<span class="ck">'+IC.ck+'</span>':'')+'</a></li>';}).join(''))+'</ul></details>';}).join('')+'<div class="sidefoot"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="cookies.html">Cookies</a><a href="licenses.html">Licences</a></div>';
@@ -1294,6 +1343,7 @@ function route(keep){
   if(h==='home')html=viewHome();
   else if(h.startsWith('unit-'))html=viewUnit(h.slice(5));
   else if(h.startsWith('sec-'))html=viewSec(h.slice(4));
+  else if(h==='how')html=viewHow();
   else if(h==='cards')html=viewDecks();
   else if(h.startsWith('cards-'))html=viewSession(h.slice(6));
   else if(h==='verbs')html=viewVerbsHub();
