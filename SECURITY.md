@@ -12,7 +12,7 @@ If you find a security problem, please do not post the details in a public issue
 - Text from lessons, backups, translations, speech and sign-in replies is always shown as text, never as code.
 - Accounts use a one-time email code or Google, with no passwords. Each person's progress is one database row that only they can read or change (row-level security).
 - Premium codes are stored only as one-way fingerprints. Wrong guesses are rate limited.
-- No tracking, no advertising code and no third-party scripts.
+- No advertising code and no third-party scripts. The only counting is an optional visit counter that runs only after a visitor taps Accept on the cookie banner (see the Privacy page).
 
 ## Known limits
 
