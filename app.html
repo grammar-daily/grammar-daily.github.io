@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-JqbzXtnYzpoJifdjfM3M8CbLfQAmFivBflWBLYNkIfU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-B2RzuFiP4RBDk+HDxDepodzJP2ojX1WaauxRsWAI1bk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -271,6 +271,10 @@ main{background-image:radial-gradient(760px 380px at 88% -90px,var(--glow1),tran
 .sw{padding:0 1px}.sw.ok{color:var(--good);font-weight:700}.sw.miss{color:var(--bad);font-weight:700;text-decoration:underline;text-decoration-style:wavy}
 .proc{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .side details.hue li a[aria-current="page"] .num{color:var(--ink)}
+.wsline{border-bottom:1px solid var(--line);height:26px;margin-bottom:6px}
+.wshead{display:none}
+.tsec summary{cursor:pointer;padding:8px 0}
+@media print{.top,.side,#scrim,#nudge,.noprint,.toast,#gdNotice,#trDlg{display:none!important}.app{display:block;height:auto}main{overflow:visible;padding:0;background:none}html,body{height:auto;background:#fff;color:#000}.panel{box-shadow:none;border:0;padding:0 0 12px;break-inside:avoid-page}.wshead{display:block;margin-bottom:16px}.wskey{break-before:page}}
 </style>
 </head>
 <body>
@@ -667,6 +671,8 @@ function viewHome(){
   '<div class="hero-text"><div class="eyebrow">'+esc(dateStr)+'</div><h1><span class="hl">'+g+' minutes</span> a day</h1><p><span id="todayTxt">'+Math.floor(r.s/60)+' of '+g+' minutes done today</span>. Streak: <b>'+streak()+'</b> day'+(streak()===1?'':'s')+'. The timer counts while you click, tap, type or scroll, and pauses after one idle minute.</p><div class="row"><a class="btn light" href="#cards-today">Start today\'s review</a><a class="btn ghost" href="#calendar">Open calendar</a></div></div>'+
   '<div class="notes" aria-hidden="true"><div class="note n1">She <u>works</u> in a bank.</div><div class="note n2">I <u>have been</u> here since six.</div><div class="note n3">They <u>were</u> late.</div></div></div></section>'+
   '<section class="panel tip"><div class="sbar"><span><b>New here?</b> Take the two-minute tour: what each button does and how to study.</span><a class="btn sm primary" href="#how">How to use</a></div></section>'+
+  (learnedN?'':'<section class="panel tip"><div class="sbar"><span><b>Not sure where to start?</b> Ten quick questions show you which lesson fits your level.</span><a class="btn sm primary" href="#level">Level test</a></div></section>')+
+  sodPanel()+
   '<section class="panel"><h2>Today\'s plan</h2><ol class="plan">'+
   '<li><span><b>Review cards.</b> '+due+' due, plus a few new ones.</span><a class="btn sm" href="#cards-today">Review</a></li>'+
   '<li><span><b>Read a lesson.</b> '+(nu?'Next: Lesson '+nu+', '+esc(D.units[nu].title):'Every lesson is marked learned. Well done.')+'</span>'+(nu?'<a class="btn sm" href="#unit-'+nu+'">Open</a>':'')+'</li>'+
@@ -696,7 +702,7 @@ function viewUnit(id){
     return '<div class="wrap hue" style="--h:'+hueOf(sec.slug)+'"><div><div class="crumb"><a href="#home">Home</a> / <a href="#sec-'+sec.slug+'">'+esc(sec.name)+'</a></div>'+
   '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><span class="pill">'+esc(u.label)+'</span><span class="muted">'+esc(sec.name)+' &middot; level '+esc(sec.level)+'</span></div>'+
   '<h1 style="margin-top:10px">'+esc(u.title)+'</h1></div>'+
-  '<section class="panel rule"><div class="sbar"><div class="eyebrow">The rule</div><div class="row">'+spk(u.t)+slowBtn(u.t)+'</div></div><p style="margin:0">'+rich(u.t)+'</p></section>'+
+  '<section class="panel rule"><div class="sbar"><div class="eyebrow">The rule</div><div class="row">'+spk(u.t)+slowBtn(u.t)+'</div></div><p style="margin:0">'+rich(u.t)+'</p></section>'+xlPanel(u)+
   '<section class="panel"><h2>Examples</h2><ul class="exs">'+u.e.map(e=>'<li>'+spk(e)+'<span>'+rich(e)+'</span></li>').join('')+'</ul><p class="muted" style="margin:14px 0 0">Tap any word to hear it or to underline it everywhere in your own colour.</p></section>'+
   (u.m?'<section class="panel"><h2>Common mistake</h2><div class="mis"><div><span class="tag no">Wrong</span><span class="no-t">'+words(u.m[0])+'</span></div><div><span class="tag yes">Right</span>'+spk(u.m[1])+'<span><b>'+words(u.m[1])+'</b></span></div></div></section>':'')+
   '<section class="panel"><div class="sbar"><h2 style="margin:0">Quick practice</h2><a class="btn primary sm" href="#cards-unit-'+id+'">Flashcards for this unit</a></div><p class="muted">Think of the answer, then tap the line to check it.</p><div class="minis">'+
@@ -876,7 +882,7 @@ const CONK='grammar-daily-consent';
 function consentGet(){try{const j=JSON.parse(localStorage.getItem(CONK)||'{}');return (j&&typeof j==='object')?j:{};}catch(e){return {};}}
 function consentSet(k,on){const c=consentGet();if(on)c[k]=Date.now();else delete c[k];try{localStorage.setItem(CONK,JSON.stringify(c));}catch(e){}}
 const hasConsent=k=>!!consentGet()[k];
-const CONSENT_TR='To translate this, the text you typed is sent to MyMemory, a free translation service run by Translated, together with your internet address. Nothing is sent unless you press Translate. You can take this permission back on the Backup & install page.\n\nSend it?';
+const CONSENT_TR='To translate this, the text you chose (a word or sentence you typed, or a lesson rule) is sent to MyMemory, a free translation service run by Translated, together with your internet address. Nothing is sent unless you press Translate. You can take this permission back on the Backup & install page.\n\nSend it?';
 const CONSENT_SP='Say it back uses your browser\'s speech recognition. Depending on your browser, your voice may be sent to its maker (for example Google or Apple) to turn it into text. This site never receives the audio. You can take this permission back on the Backup & install page.\n\nAllow it?';
 function statsRow(){
   const g=window.gdStats;if(!g||!g.on)return'';
@@ -979,6 +985,12 @@ function viewHow(){
   '<li><span><b>Read one lesson.</b> Open any lesson. You do not have to go in order.</span>'+go('#home','Pick a lesson')+'</li>'+
   '<li><span><b>Read and listen.</b> A short text with questions, to practise what you learned.</span>'+go('#read','Read')+'</li>'+
   '<li><span><b>Test yourself.</b> A short check-up. Questions you miss come back in your flashcards.</span>'+go('#quiz','Check-ups')+'</li></ol></section>'+
+  '<section class="panel"><h2>More ways to practise</h2><ul class="exs">'+
+  '<li><span><b>Level test.</b> Ten questions that show which lesson to start with.</span>'+go('#level','Level test')+'</li>'+
+  '<li><span><b>Speed round.</b> Is the sentence right or wrong? Answer as many as you can in 60 seconds, or practise without a timer.</span>'+go('#speed','Speed round')+'</li>'+
+  '<li><span><b>Explain in my language.</b> Inside a lesson, translate the rule into your own language.</span></li>'+
+  '<li><span><b>Sentence of the day.</b> On Home. Share it as a picture.</span>'+go('#home','Home')+'</li>'+
+  '<li><span><b>For teachers.</b> Pick lessons, send one link to your class, or print a worksheet.</span>'+go('#teach','For teachers')+'</li></ul></section>'+
   '<section class="panel"><h2>The menu on the left</h2><p class="muted">On a phone, tap the three-line button at the top left to open it. Tap any item to go there.</p><ul class="exs">'+
   '<li><span><b>Home.</b> Today\'s plan, your calendar and all the lesson modules.</span></li>'+
   '<li><span><b>Flashcards.</b> Review cards. The number is how many are due today.</span></li>'+
@@ -1019,11 +1031,13 @@ function viewHow(){
   '<li><span><b>Access code?</b> Enter it on the Premium page to unlock Premium.</span></li></ul><div class="row" style="margin-top:12px">'+go('#premium','See Premium')+'</div></section></div>';
 }
 function setTitle(h){
-  const T={how:'How to use',cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
+  const T={level:'Level test',speed:'Speed round',teach:'For teachers',how:'How to use',cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
   let t='';
   if(h.startsWith('unit-')&&D.units[h.slice(5)]){const u=D.units[h.slice(5)];t=u.label+': '+u.title;}
   else if(h.startsWith('sec-')){const m=D.sections.find(x=>x.slug===h.slice(4));if(m)t=m.name;}
   else if(h.startsWith('read-')){const r=(D.reads||[]).find(x=>x.id===h.slice(5));if(r)t=r.title;}
+  else if(h.startsWith('teach-print-'))t='Worksheet';
+  else if(h.startsWith('class-'))t='Lessons from your teacher';
   else if(T[h])t=T[h];
   document.title=(t?t+' · ':'')+'Grammar Daily';
 }
@@ -1107,6 +1121,215 @@ function qNext(){
     P.quiz[q.key]={best:Math.max(pc,old?old.best:0),last:today()};markDirty();if(pc>=80)confetti();
   }
   route(true);const a=$('#qa');if(a)a.focus();
+}
+
+/* ---------- level test: ten questions from A1 to B1, then a place to start ---------- */
+const LVL=[['A1',4,3],['A2',3,2],['B1',3,2]];
+function lvlStart(){
+  const lv={};D.sections.forEach(s=>{lv[s.slug]=s.level;});
+  const A=ALLC().grammar.filter(c=>qKind(c)==='fill'),items=[];
+  for(const [L,n] of LVL){
+    const pool=shuffle(A.filter(c=>lv[c.sec]===L)),pick=[],seen=new Set();
+    for(const c of pool){if(pick.length>=n)break;if(!seen.has(c.sec)){seen.add(c.sec);pick.push(c);}}
+    for(const c of pool){if(pick.length>=n)break;if(!pick.includes(c))pick.push(c);}
+    pick.forEach(c=>items.push({c:c,L:L,good:false}));
+  }
+  S.lvl={items:items,i:0,checked:false,val:''};
+}
+function lvlPlace(){
+  const q=S.lvl;let at=null;
+  for(const [L,,need] of LVL){if(q.items.filter(x=>x.L===L&&x.good).length<need){at=L;break;}}
+  const sec=at?D.sections.find(s=>s.level===at&&!s.prem):null;
+  return {at:at,sec:sec,start:sec?sec.units[0]:null};
+}
+function viewLevel(){
+  const head='<div><h1>Level test</h1><p class="muted" style="margin-top:8px">Ten short questions, from easy to harder. Type the missing words. At the end you see where to start. There is no time limit, and the test does not use your daily check-ups.</p></div>';
+  const q=S.lvl;
+  if(!q)return '<div class="wrap">'+head+'<section class="panel"><p class="muted" style="margin:0 0 12px">Not sure of an answer? Leave it empty and press Check. That gives a truer result than guessing.</p><button class="btn primary" data-act="lvgo">Start the test</button></section></div>';
+  if(!q.items.length)return '<div class="wrap">'+head+'<p class="muted">The questions could not be loaded. Try again later.</p></div>';
+  if(q.i>=q.items.length){
+    const p=lvlPlace(),n=q.items.filter(x=>x.good).length;
+    const rows=LVL.map(([L,k])=>{const g=q.items.filter(x=>x.L===L&&x.good).length;return '<li><span><b>Level '+L+':</b> '+g+' of '+k+' right</span></li>';}).join('');
+    const say=p.sec?'Start with <b>'+esc(p.sec.name)+'</b> (level '+esc(p.at)+'). The first lesson is Lesson '+esc(p.start)+', '+esc(D.units[p.start].title)+'.':'You got most questions right, even at level B1. Try the mixed check-up to find the lessons you still need.';
+    return '<div class="wrap">'+head+'<section class="panel"><div class="eyebrow">Your result</div><p style="font:800 44px var(--display);margin:6px 0">'+n+' / '+q.items.length+'</p><p style="margin:0 0 12px">'+say+'</p><ul class="exs">'+rows+'</ul>'+
+      '<div class="row" style="margin-top:14px">'+(p.sec?'<a class="btn primary" href="#unit-'+esc(p.start)+'">Open Lesson '+esc(p.start)+'</a>':'<a class="btn primary" href="#quiz-mixed">Mixed check-up</a>')+
+      (p.sec&&lvlBefore(p.start).length?'<button class="btn" data-act="lvmark">Mark the lessons before it as learned</button>':'')+
+      '<button class="btn" data-act="lvagain">Take the test again</button></div></section>'+
+      '<p class="muted">This is a quick guide, not an exam result. You can open any lesson at any time.</p></div>';
+  }
+  const it=q.items[q.i],c=it.c;
+  return '<div class="wrap">'+head+'<div class="bar"><i style="width:'+Math.round(100*q.i/q.items.length)+'%"></i></div><p class="muted" style="margin:0">Question '+(q.i+1)+' of '+q.items.length+' &middot; level '+esc(it.L)+'</p>'+
+  '<section class="panel qcard"><div class="big">'+rich(c.c[0])+'</div>'+
+  (q.checked
+   ? '<div class="fb '+(it.good?'ok':'no')+'" role="status"><b>'+(it.good?'Correct.':'Not this time.')+'</b> The answer is <b>'+esc(c.c[1])+'</b>.</div><div class="row" style="margin-top:16px"><button class="btn primary" data-act="lvnext">'+(q.i+1>=q.items.length?'See where to start':'Next question')+'</button></div>'
+   : '<form id="lvform" class="row" autocomplete="off" style="margin-top:14px"><input class="fin" id="lva" style="max-width:100%;width:340px" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type the missing words"><button class="btn primary" type="submit">Check</button></form>')+
+  '</section></div>';
+}
+function lvlSubmit(){
+  const q=S.lvl;if(!q||q.checked||q.i>=q.items.length)return;const it=q.items[q.i],inp=$('#lva');
+  q.val=inp?inp.value.trim():'';it.good=qCheck(it.c,q.val);q.checked=true;bumpDay('c',1);
+  route(true);const b=$('[data-act=lvnext]');if(b)b.focus();
+}
+function lvlBefore(start){const ids=[];for(const s of D.sections){if(s.prem)continue;for(const x of s.units){if(x===start)return ids;ids.push(x);}}return ids;}
+
+/* ---------- speed round: right or wrong? ---------- */
+function spdPool(){
+  const out=[];
+  Object.keys(D.units).forEach(id=>{
+    const u=D.units[id];if(u.prem||!u.m||u.m.length<2)return;
+    const w=String(u.m[0]),hm=/\s*\(([^)]*)\)\s*$/.exec(w),wrong=(hm?w.slice(0,hm.index):w).trim(),right=String(u.m[1]).replace(/\s*\([^)]*\)\s*$/,'').trim();
+    if(!wrong||!right||wrong===right||/ \/ |→|_{3,}/.test(wrong+right))return;
+    out.push({s:wrong,hint:hm?hm[1]:'',ok:false,fix:right,id:id});out.push({s:right,hint:'',ok:true,id:id});
+  });
+  return shuffle(out);
+}
+function spdStart(timed){
+  clearInterval(S.spdTimer);
+  S.spd={items:spdPool(),i:0,score:0,miss:[],timed:timed,end:Date.now()+60000,done:false,fb:null};
+  if(timed)S.spdTimer=setInterval(()=>{
+    const q=S.spd;if(!q||q.done||!q.timed){clearInterval(S.spdTimer);return;}
+    if(location.hash!=='#speed'){S.spd=null;clearInterval(S.spdTimer);return;}
+    const left=Math.max(0,Math.ceil((q.end-Date.now())/1000)),t=$('#spdT');if(t)t.textContent=left;
+    if(left<=0)spdFinish();
+  },250);
+  route();const b=$('[data-act=spdyes]');if(b)b.focus();
+}
+function spdFinish(){
+  const q=S.spd;if(!q||q.done)return;q.done=true;clearInterval(S.spdTimer);
+  if(q.timed){const old=P.quiz['speed-round'];P.quiz['speed-round']={best:Math.min(100,Math.max(q.score,old?old.best:0)),last:today()};markDirty();if(q.score>=15)confetti();}
+  route(true);const b=$('[data-act=spdagain]');if(b)b.focus();
+}
+function spdAns(sayRight){
+  const q=S.spd;if(!q||q.done)return;
+  if(q.timed&&Date.now()>=q.end){spdFinish();return;}
+  const it=q.items[q.i];if(!it){spdFinish();return;}
+  const good=it.ok===sayRight;if(good)q.score++;else q.miss.push(it);
+  q.fb={good:good,it:it};q.i++;bumpDay('c',1);
+  if((!q.timed&&q.i>=20)||q.i>=q.items.length){spdFinish();return;}
+  const act=sayRight?'spdyes':'spdno';route(true);const b=$('[data-act='+act+']');if(b)b.focus();
+}
+function viewSpeed(){
+  const head='<div><h1>Speed round</h1><p class="muted" style="margin-top:8px">Is the sentence right or wrong? Answer as many as you can in 60 seconds. On a keyboard, press 1 or the left arrow for Wrong, and 2 or the right arrow for Right.</p></div>';
+  const q=S.spd,best=P.quiz['speed-round'];
+  if(!q)return '<div class="wrap">'+head+'<section class="panel"><p class="muted" style="margin:0 0 12px">'+(best?'Your best score: <b>'+best.best+'</b>.':'Every sentence comes from the common mistakes in the lessons.')+'</p><div class="row"><button class="btn primary" data-act="spdgo">Start: 60 seconds</button><button class="btn" data-act="spdslow">Practise without a timer</button></div></section></div>';
+  if(q.done){
+    const n=q.i;
+    return '<div class="wrap">'+head+'<section class="panel" role="status"><div class="eyebrow">'+(q.timed?'Time is up':'Practice done')+'</div><p style="font:800 44px var(--display);margin:6px 0">'+q.score+' right</p><p class="muted" style="margin:0">'+(n?'You answered '+n+' sentence'+(n===1?'':'s')+'.':'You did not answer any sentences.')+(q.timed&&best?' Your best score: '+best.best+'.':'')+'</p></section>'+
+    (q.miss.length?'<section class="panel"><h2>To look at again</h2><ul class="exs">'+q.miss.map(it=>'<li>'+spk(it.ok?it.s:it.fix)+'<span>'+(it.ok?'<b>'+esc(it.s)+'</b> is right.':'<span class="no-t" style="text-decoration:line-through">'+esc(it.s)+'</span> &rarr; <b>'+esc(it.fix)+'</b>')+' <a href="#unit-'+esc(it.id)+'">Lesson '+esc(it.id)+'</a></span></li>').join('')+'</ul></section>':'')+
+    '<div class="row"><button class="btn primary" data-act="spdagain">Play again</button><a class="btn" href="#quiz">Check-ups</a></div></div>';
+  }
+  const it=q.items[q.i],f=q.fb;
+  return '<div class="wrap">'+head+'<div class="sbar"><span class="muted">'+(q.timed?'<span id="spdT" role="timer" aria-live="off" style="font:800 28px var(--display);color:var(--ink)">'+Math.max(0,Math.ceil((q.end-Date.now())/1000))+'</span> seconds left':'Sentence '+(q.i+1)+' of 20')+'</span><span><b>'+q.score+'</b> right</span></div>'+
+  '<section class="panel qcard"><div class="big" style="font:800 clamp(22px,4vw,30px)/1.3 var(--display)">'+esc(it.s)+'</div>'+(it.hint?'<p class="muted" style="margin:8px 0 0">('+esc(it.hint)+')</p>':'')+
+  '<div class="row" style="margin-top:18px"><button class="btn bad" data-act="spdno" style="min-width:120px;justify-content:center">Wrong</button><button class="btn good" data-act="spdyes" style="min-width:120px;justify-content:center">Right</button></div>'+
+  '<p class="muted" role="status" style="margin:12px 0 0;min-height:1.5em">'+(f?(f.good?'Yes, that was correct.':(f.it.ok?'That one was right: '+esc(f.it.s):'That one was wrong. Right: '+esc(f.it.fix))):'')+'</p></section>'+
+  '<div class="row"><button class="btn" data-act="spdstop">Stop</button></div></div>';
+}
+
+/* ---------- teacher mode: pick lessons, share a link, print a worksheet ---------- */
+function teachIds(str){return String(str||'').split('.').filter((x,i,a)=>D.units[x]&&!D.units[x].prem&&a.indexOf(x)===i).slice(0,60);}
+function teachName(raw){let n='';try{n=decodeURIComponent(String(raw||''));}catch(e){n='';}return n.replace(/[^\p{L}\p{N} .,'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);}
+function teachParse(rest){const k=rest.indexOf('~');return {ids:teachIds(k<0?rest:rest.slice(0,k)),name:k<0?'':teachName(rest.slice(k+1))};}
+function teachLink(){
+  const ids=[...(S.teach||new Set())].filter(x=>D.units[x]).sort((a,b)=>a-b),nm=teachName(S.teachName||'');
+  if(!ids.length)return '';
+  return location.origin+location.pathname+'#class-'+ids.join('.')+(nm?'~'+encodeURIComponent(nm):'');
+}
+function teachBar(){
+  const n=S.teach?S.teach.size:0,l=teachLink(),ids=[...(S.teach||new Set())].sort((a,b)=>a-b).join('.');
+  return '<p style="margin:0 0 10px"><b>'+n+'</b> lesson'+(n===1?'':'s')+' picked.</p>'+
+  (n?'<label for="teachLink" class="vh">Link for students</label><input class="fin" id="teachLink" readonly value="'+esc(l)+'" style="margin-bottom:10px"><div class="row"><button class="btn primary" data-act="teachcopy">Copy the link</button>'+(navigator.share?'<button class="btn" data-act="teachshare">Share</button>':'')+'<a class="btn" href="#teach-print-'+esc(ids)+'">Print a worksheet</a><a class="btn" href="'+esc('#class-'+l.split('#class-')[1])+'">See the student page</a><button class="btn" data-act="teachclear">Clear</button></div>':'<p class="muted" style="margin:0">Tick the lessons below to make a link.</p>');
+}
+function viewTeach(){
+  if(!S.teach)S.teach=new Set();
+  return '<div class="wrap"><div><h1>For teachers</h1><p class="muted" style="margin-top:8px">Pick lessons for your class and send one link. Students open it and see your list, with their own progress. Nobody needs an account, and you cannot see their answers: their progress stays on their own devices.</p></div>'+
+  '<section class="panel"><h2>Your list</h2><div class="row" style="margin-bottom:12px"><label for="teachName">Class name (optional)</label><input class="fin" id="teachName" maxlength="40" value="'+esc(S.teachName||'')+'" placeholder="For example: Room 4" style="max-width:260px"></div><div id="teachBar">'+teachBar()+'</div></section>'+
+  '<section class="panel"><h2>Lessons</h2>'+D.sections.filter(s=>!s.prem).map(s=>'<details class="tsec"><summary><b>'+esc(s.name)+'</b> <span class="muted">&middot; level '+esc(s.level)+' &middot; '+s.units.length+' lessons</span></summary><ul class="list" style="margin-top:8px">'+
+    s.units.map(id=>{const u=D.units[id];return '<li><label style="display:flex;gap:10px;align-items:center;cursor:pointer;width:100%"><input type="checkbox" data-tid="'+esc(id)+'"'+(S.teach.has(id)?' checked':'')+' style="width:20px;height:20px;flex:none"><span>'+esc(u.label)+': '+esc(u.title)+'</span></label></li>';}).join('')+'</ul></details>').join('')+'</section></div>';
+}
+function viewClass(rest){
+  const c=teachParse(rest);
+  if(!c.ids.length)return '<div class="wrap"><h1>Lesson list</h1><p class="muted">This link has no lessons in it. Ask your teacher for the link again.</p><div class="row"><a class="btn" href="#home">Go to Home</a></div></div>';
+  const n=c.ids.filter(x=>P.learned[x]).length;
+  return '<div class="wrap"><div><span class="pill">From your teacher</span><h1 style="margin-top:8px">'+(c.name?esc(c.name)+': ':'')+'your lessons</h1><p class="muted" style="margin-top:8px">Your teacher picked these lessons. Open each one, then mark it learned at the end. Your progress is saved on your device. Your teacher cannot see it.</p></div>'+
+  '<section class="panel"><div class="sbar"><span><b>'+n+'</b> of '+c.ids.length+' learned</span></div><div class="bar" style="margin-top:8px"><i style="width:'+pct(n,c.ids.length)+'%"></i></div></section>'+
+  '<ul class="list">'+c.ids.map(id=>{const u=D.units[id];return '<li><div class="main"><a class="t" href="#unit-'+id+'" style="text-decoration:none">'+esc(u.label)+': '+esc(u.title)+'</a><span class="muted">'+(P.learned[id]?'Learned':'Not learned yet')+'</span></div>'+(P.learned[id]?'<span class="badge" style="background:var(--good)">Learned</span>':'')+'<a class="btn sm" href="#unit-'+id+'">Open</a></li>';}).join('')+'</ul></div>';
+}
+function viewTeachPrint(rest){
+  const ids=teachIds(rest);
+  if(!ids.length)return viewTeach();
+  let k=0;const key=[];
+  const body=ids.map(id=>{const u=D.units[id];return '<section class="panel ws"><h2>'+esc(u.label)+': '+esc(u.title)+'</h2><p>'+rich(u.t)+'</p><ul>'+u.e.map(e=>'<li>'+rich(e)+'</li>').join('')+'</ul><h3 style="margin-top:12px">Practice</h3><ol start="'+(k+1)+'">'+u.c.map(c=>{k++;key.push(k+'. '+c[1]);return '<li>'+esc(c[0].replace(/\[|\]/g,''))+'<div class="wsline"></div></li>';}).join('')+'</ol></section>';}).join('');
+  return '<div class="wrap"><div class="noprint"><div class="crumb"><a href="#teach">For teachers</a></div><h1 style="margin-top:8px">Worksheet</h1><p class="muted" style="margin-top:8px">Print this page, or save it as a PDF from the print window. The answers are on the last page.</p><div class="row"><button class="btn primary" data-act="print">Print</button><a class="btn" href="#teach">Back</a></div></div>'+
+  '<div class="wshead"><b>Grammar Daily</b> &middot; Name: ____________________ &middot; Date: __________</div>'+body+
+  '<section class="panel ws wskey"><h2>Answers</h2><ul style="list-style:none;padding:0">'+key.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section></div>';
+}
+async function teachCopy(){
+  const l=teachLink();if(!l)return;
+  try{await navigator.clipboard.writeText(l);toast('Link copied. Paste it in a message to your class.');}
+  catch(e){const i=$('#teachLink');if(i){i.focus();i.select();}toast('Select the link and copy it.');}
+}
+
+/* ---------- sentence of the day ---------- */
+function sodPick(){
+  const pool=[];Object.keys(D.units).sort((a,b)=>a-b).forEach(id=>{const u=D.units[id];if(!u.prem)u.e.forEach(e=>pool.push([id,e]));});
+  if(!pool.length)return null;
+  const day=Math.floor(Date.parse(today()+'T12:00:00Z')/864e5);
+  return pool[((day*7919)%pool.length+pool.length)%pool.length];
+}
+function sodPanel(){
+  const p=sodPick();if(!p)return '';const u=D.units[p[0]];
+  return '<section class="panel"><div class="sbar"><div class="eyebrow">Sentence of the day</div><a class="btn sm" href="#unit-'+esc(p[0])+'">'+esc(u.label)+'</a></div><div class="exs2" style="display:flex;gap:12px;align-items:center;font-size:20px;margin-top:8px">'+spk(p[1])+'<span>'+rich(p[1])+'</span></div><p class="muted" style="margin:8px 0 12px">From '+esc(u.label)+': '+esc(u.title)+'.</p><div class="row"><button class="btn sm" data-act="sodshare">Share as a picture</button></div></section>';
+}
+async function sodShare(){
+  const p=sodPick();if(!p)return;const u=D.units[p[0]];
+  try{
+    try{await Promise.all([document.fonts.load('800 64px "Bricolage Grotesque"'),document.fonts.load('700 34px "Atkinson Hyperlegible"')]);}catch(e){}
+    const W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');if(!g)throw new Error('canvas');
+    const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0E1A44');bg.addColorStop(1,'#1D34B8');g.fillStyle=bg;g.fillRect(0,0,W,H);
+    g.textBaseline='alphabetic';g.fillStyle='rgba(255,255,255,.8)';g.font='700 34px "Atkinson Hyperlegible",sans-serif';g.fillText('SENTENCE OF THE DAY',90,160);
+    const toks=[];String(p[1]).split(/(\[[^\]]+\])/).filter(Boolean).forEach(part=>{const k=part[0]==='['&&part.slice(-1)===']',t=k?part.slice(1,-1):part;t.split(/(\s+)/).filter(Boolean).forEach(w=>toks.push({w:w,k:k}));});
+    let size=84,lines;
+    const lay=()=>{g.font='800 '+size+'px "Bricolage Grotesque",sans-serif';const out=[[]];let x=0;for(const t of toks){const w=g.measureText(t.w).width;if(/^\s+$/.test(t.w)){if(x>0){out[out.length-1].push(t);x+=w;}continue;}if(x+w>900&&x>0){const cur=out[out.length-1];while(cur.length&&/^\s+$/.test(cur[cur.length-1].w))cur.pop();out.push([]);x=0;}out[out.length-1].push(t);x+=w;}return out;};
+    for(;;){lines=lay();if(lines.length<=6||size<=44)break;size-=6;}
+    const lh=size*1.28;let y=Math.max(300,(H-lines.length*lh)/2+size*0.6);
+    for(const line of lines){let x=90;for(const t of line){const w=g.measureText(t.w).width;g.fillStyle=t.k?'#FFC24A':'#FFFFFF';g.fillText(t.w,x,y);if(t.k&&!/^\s+$/.test(t.w))g.fillRect(x,y+size*0.14,w,Math.max(4,size*0.07));x+=w;}y+=lh;}
+    g.fillStyle='rgba(255,255,255,.8)';g.font='400 32px "Atkinson Hyperlegible",sans-serif';g.fillText((u.label+': '+u.title).slice(0,52),90,H-150);
+    g.fillStyle='#FFFFFF';g.font='800 40px "Bricolage Grotesque",sans-serif';g.fillText('Grammar Daily',90,H-90);
+    g.fillStyle='rgba(255,255,255,.8)';g.font='400 30px "Atkinson Hyperlegible",sans-serif';const site=location.host||'grammar-daily.github.io',sw=g.measureText(site).width;g.fillText(site,W-90-sw,H-90);
+    const name='grammar-daily-'+today()+'.png';
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(blob&&typeof File==='function'&&navigator.canShare){const f=new File([blob],name,{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sentence of the day'});}catch(e){}return;}}
+    const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=name;document.body.appendChild(a);a.click();a.remove();toast('The picture was saved to your downloads.');
+  }catch(e){toast('This browser could not make the picture.');}
+}
+
+/* ---------- explain the rule in my language (MyMemory, with permission) ---------- */
+const XL=[['es','Spanish'],['ru','Russian'],['uk','Ukrainian'],['pt-BR','Portuguese'],['fr','French'],['de','German'],['it','Italian'],['pl','Polish'],['tr','Turkish'],['ar','Arabic'],['fa','Persian'],['hi','Hindi'],['bn','Bengali'],['zh-CN','Chinese (simplified)'],['ja','Japanese'],['ko','Korean'],['vi','Vietnamese'],['id','Indonesian'],['th','Thai'],['tl','Tagalog']];
+const XLK='grammar-daily-xl';
+function xlGet(){let v='';try{v=localStorage.getItem(XLK)||'';}catch(e){}if(XL.some(x=>x[0]===v))return v;const n=(navigator.language||'').toLowerCase();const m=XL.find(x=>x[0].toLowerCase()===n)||XL.find(x=>x[0].split('-')[0]===n.split('-')[0]);return m&&m[0]!=='en'?m[0]:'es';}
+function xlName(c){const m=XL.find(x=>x[0]===c);return m?m[1]:c;}
+function xlPanel(u){
+  const cur=xlGet(),hit=S.xl&&S.xl[cur+'|'+u.id];
+  return '<section class="panel"><h2>Explain in my language</h2><div class="row"><label for="xlLang" class="vh">Language</label><select class="fin" id="xlLang" style="width:auto;max-width:100%">'+XL.map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><button class="btn primary" data-act="xlgo" data-id="'+esc(u.id)+'">Translate the rule</button></div><div id="xlOut" aria-live="polite">'+(hit?xlResult(u,cur,hit):'<p class="muted" style="margin:10px 0 0;font-size:14px">A machine translation of the rule above. It uses one of your free daily translations.</p>')+'</div></section>';
+}
+function xlText(u){return String(u.t).replace(/[\[\]]/g,'').replace(/\s+/g,' ').trim();}
+function xlGoogleCode(c){return c==='zh-CN'?c:c.split('-')[0];}
+function xlResult(u,lang,txt){
+  const rtl=lang==='ar'||lang==='fa';
+  return '<div class="trres" style="margin-top:12px"><div class="trlab">'+esc(xlName(lang))+'</div><p lang="'+esc(lang)+'" dir="'+(rtl?'rtl':'ltr')+'" style="font-size:18px;margin:6px 0 0">'+esc(txt)+'</p></div><p class="muted" style="margin:10px 0 0;font-size:14px">Machine translation by MyMemory. It can be wrong, so trust the English rule and the examples. <a href="'+esc(trGoogle(xlText(u),'en',xlGoogleCode(lang)))+'" target="_blank" rel="noopener">Compare with Google Translate</a>.</p>';
+}
+async function xlGo(id){
+  const u=D.units[id],sel=$('#xlLang'),out=$('#xlOut');if(!u||!sel||!out)return;
+  const lang=XL.some(x=>x[0]===sel.value)?sel.value:'es';try{localStorage.setItem(XLK,lang);}catch(e){}
+  S.xl=S.xl||{};const key=lang+'|'+id;if(S.xl[key]){out.innerHTML=xlResult(u,lang,S.xl[key]);return;}
+  const text=xlText(u),gl='<a href="'+esc(trGoogle(text,'en',xlGoogleCode(lang)))+'" target="_blank" rel="noopener">Google Translate</a>';
+  if(navigator.onLine===false){out.innerHTML='<p class="muted" style="margin:10px 0 0">You are offline. Translating needs an internet connection.</p>';return;}
+  if(!isPro()&&trLeft()<=0){out.innerHTML='<p class="muted" style="margin:10px 0 0" role="status">You have used today\'s '+PRO.freeTr+' free translations. They come back tomorrow. <a href="#premium">Premium</a> has no limit. You can still use '+gl+'.</p>';return;}
+  if(!hasConsent('tr')){if(!confirm(CONSENT_TR)){out.innerHTML='<p class="muted" style="margin:10px 0 0">Nothing was sent. You can still use '+gl+'.</p>';return;}consentSet('tr',true);}
+  out.innerHTML='<p class="muted" style="margin:10px 0 0" role="status">Translating&hellip;</p>';
+  try{const r=await trFetch(text,'en',lang);dayBump('td');S.xl[key]=r.text;const o=$('#xlOut');if(o&&location.hash==='#unit-'+id)o.innerHTML=xlResult(u,lang,r.text);}
+  catch(e){const o=$('#xlOut');if(o)o.innerHTML='<p class="muted" style="margin:10px 0 0">'+((e&&e.message==='quota')?'The free translator has reached its limit for today.':'The translator did not answer. Check your connection and try again.')+' You can use '+gl+'.</p>';}
 }
 
 /* ---------- read and listen ---------- */
@@ -1326,7 +1549,7 @@ function renderSide(){
   const cur=h.startsWith('unit-')?h.slice(5):null,curSec=h.startsWith('sec-')?h.slice(4):(cur&&D.units[cur]?D.units[cur].sec:null);
   const due=everyCard().filter(c=>isDue(c.id)).length;
   const pb=isPro()?'':' <span class="badge pr">Premium</span>';
-  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['premium','Premium'],['backup','Backup &amp; install']];
+  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'],['premium','Premium'],['backup','Backup &amp; install']];
   $('#side').innerHTML='<div class="nav1">'+nav.map(n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>').join('')+'</div><div class="navhead">Lessons</div>'+
   D.sections.map(sec=>{const lk=sec.prem&&!isPro();const n=sec.units.filter(u=>P.learned[u]).length;const op=S.open.has(sec.slug)||sec.slug===curSec;
     return '<details class="sec hue" style="--h:'+hueOf(sec.slug)+'" data-slug="'+sec.slug+'"'+(op?' open':'')+'><summary><span class="nm"><i class="dot"></i>'+esc(sec.name)+'</span><span class="count">'+(lk?'Premium':n+'/'+sec.units.length)+'</span></summary><ul>'+(lk?'<li><a href="#sec-'+sec.slug+'"><span class="num"></span><span>See what is inside</span></a></li>':sec.units.map(id=>{const u=D.units[id];return '<li><a href="#unit-'+id+'"'+(id===cur?' aria-current="page"':'')+'><span class="num">'+esc(id)+'</span><span>'+esc(u.title)+'</span>'+(P.learned[id]?'<span class="ck">'+IC.ck+'</span>':'')+'</a></li>';}).join(''))+'</ul></details>';}).join('')+'<div class="sidefoot"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="cookies.html">Cookies</a><a href="licenses.html">Licences</a><a href="accessibility.html">Accessibility</a></div>';
@@ -1339,6 +1562,7 @@ function route(keep){
   if(!h.startsWith('cards-'))S.sess=null;
   if(!h.startsWith('quiz-'))S.quiz=null;
   if(!h.startsWith('read-'))S.read=null;
+  if(h!=='speed'&&S.spd){clearInterval(S.spdTimer);S.spd=null;}
   if(h!=='verbs-test'&&!keep)S.test=S.test&&S.test.i<S.test.items.length?S.test:null;
   let html;
   if(h==='home')html=viewHome();
@@ -1362,6 +1586,11 @@ function route(keep){
   else if(h==='mistakes')html=viewNotebook();
   else if(h==='speak')html=viewSpeak();
   else if(h==='account')html=viewAccount();
+  else if(h==='level')html=viewLevel();
+  else if(h==='speed')html=viewSpeed();
+  else if(h.startsWith('teach-print-'))html=viewTeachPrint(h.slice(12));
+  else if(h==='teach')html=viewTeach();
+  else if(h.startsWith('class-'))html=viewClass(h.slice(6));
   else html=viewHome();
   main.innerHTML=nudgeHtml(h)+html;setTitle(h);
   if(h.startsWith('cards-'))renderSess();
@@ -1440,6 +1669,21 @@ document.addEventListener('click',e=>{
     if(a==='qnext'){qNext();return;}
     if(a==='qover'){qOver();return;}
     if(a==='qagain'){S.quiz=null;route();return;}
+    if(a==='lvgo'||a==='lvagain'){lvlStart();route();const i=$('#lva');if(i)i.focus();return;}
+    if(a==='lvnext'){const q=S.lvl;if(q){q.i++;q.checked=false;q.val='';}route(true);const i=$('#lva');if(i)i.focus();return;}
+    if(a==='lvmark'){const p=lvlPlace(),ids=p.start?lvlBefore(p.start):[];if(ids.length&&confirm('Mark the '+ids.length+' lessons before Lesson '+p.start+' as learned? You can untick any of them later.')){ids.forEach(x=>{P.learned[x]=1;});markDirty();renderSide();toast('Marked '+ids.length+' lessons as learned.');route(true);}return;}
+    if(a==='spdgo'){spdStart(true);return;}
+    if(a==='spdslow'){spdStart(false);return;}
+    if(a==='spdyes'){spdAns(true);return;}
+    if(a==='spdno'){spdAns(false);return;}
+    if(a==='spdstop'){spdFinish();return;}
+    if(a==='spdagain'){clearInterval(S.spdTimer);S.spd=null;route();return;}
+    if(a==='teachcopy'){teachCopy();return;}
+    if(a==='teachshare'){const l=teachLink();if(l&&navigator.share)navigator.share({title:'Grammar Daily lessons',url:l}).catch(()=>{});return;}
+    if(a==='teachclear'){S.teach=new Set();route(true);return;}
+    if(a==='print'){window.print();return;}
+    if(a==='sodshare'){sodShare();return;}
+    if(a==='xlgo'){xlGo(el.dataset.id);return;}
     if(a==='readall'){if(el.classList.contains('on'))stopAll();else readAll();return;}
     if(a==='impt'){const t=$('#impt');if(!t||!t.value.trim()){toast('Paste the backup text first.');return;}if(t.value.length>5e6){toast('That text is too big to be a backup.');return;}importText(t.value);return;}
     if(a==='install'){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;route(true);});}return;}
@@ -1493,9 +1737,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{
   if(e.target.id==='proForm'){e.preventDefault();proUnlock($('#proCode').value);return;}
   if(e.target.id==='qform'){e.preventDefault();qSubmit();return;}
+  if(e.target.id==='lvform'){e.preventDefault();lvlSubmit();return;}
   if(e.target.id==='trForm'){e.preventDefault();trRun($('#trIn').value);return;}
   if(e.target.id==='addw'){e.preventDefault();const v=$('#neww').value.trim().toLowerCase().replace(/[^a-z'’-]/g,'').slice(0,40);if(v&&v!=='constructor'){P.words[v]=P.words[v]||{ctx:'',t:Date.now()};markDirty();route(true);}}
 });
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-tid]')){S.teach=S.teach||new Set();if(t.checked)S.teach.add(t.dataset.tid);else S.teach.delete(t.dataset.tid);const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='teachName'){S.teachName=t.value.slice(0,40);const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sec')){if(d.open)S.open.add(d.dataset.slug);else S.open.delete(d.dataset.slug);}},true);
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
@@ -1509,6 +1756,7 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Enter'&&e.target.id&&/^t[23]$/.test(e.target.id)){e.preventDefault();if(S.test&&!S.test.checked){if(e.target.id==='t2')$('#t3').focus();else testCheck();}return;}
   if(e.key==='Enter'&&S.test&&S.test.checked&&location.hash==='#verbs-test'&&tag!=='button'){stopAll();S.test.i++;S.test.checked=false;route(true);const f=$('#t2');if(f)f.focus();return;}
+  if(location.hash==='#speed'&&S.spd&&!S.spd.done&&tag!=='input'&&tag!=='select'&&tag!=='textarea'){if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault();spdAns(false);return;}if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault();spdAns(true);return;}}
   if(tag==='input'||tag==='select'||tag==='textarea'||!S.sess||!location.hash.startsWith('#cards-')||S.sess.i>=S.sess.cards.length)return;
   const s=S.sess,c=s.cards[s.i];
   if(e.key===' '||(e.key==='Enter'&&tag!=='button')){e.preventDefault();setFlip(!s.flip);}
