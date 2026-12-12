@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-mpzXp/An0aBtgLxdxMd6qlEb0D37977LqssleMudrYQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-J8OQHqyGBKJ0Pdbi/2u81MvH7GGDwG1DKlJU0CHDTdA=' 'sha256-JqbzXtnYzpoJifdjfM3M8CbLfQAmFivBflWBLYNkIfU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -946,7 +946,7 @@ function cleanP(p){
   o.cards={};Object.keys(p.cards||{}).forEach(k=>{const c=p.cards[k];if(/^[a-z]:/.test(k)&&k.length<120&&c&&isD(c.d)&&Number.isInteger(c.b)&&c.b>=0&&c.b<=6)o.cards[k]={b:c.b,d:c.d,t:num(c.t,9e15)};});
   ['quiz','read'].forEach(f=>{o[f]={};Object.keys(p[f]||{}).forEach(k=>{const r=p[f][k];if(/^[a-z0-9-]{1,60}$/.test(k)&&r&&typeof r==='object')o[f][k]={best:Math.min(100,num(r.best,100)),last:isD(r.last)?r.last:''};});});
   o.words={};Object.keys(p.words||{}).forEach(k=>{const w=p.words[k];if(/^[a-z'’-]{1,40}$/.test(k)&&k!=='constructor')o.words[k]={ctx:(w&&typeof w.ctx==='string')?w.ctx.slice(0,200):'',t:num(w&&w.t,9e15),ru:(w&&typeof w.ru==='string')?w.ru.slice(0,120):''};});
-  o.pro=p.pro===1?1:0;
+  o.pro=p.pro===1?1:0;if(o.pro&&p.pa===1)o.pa=1;
   ['qd','td'].forEach(f=>{const x=p[f];o[f]=(x&&isD(x.d))?{d:x.d,n:num(x.n,999)}:{d:'',n:0};});
   o.mis={};Object.keys(p.mis||{}).forEach(k=>{const m=p.mis[k];if(/^u:[0-9]+:[0-9]+$/.test(k)&&m&&typeof m==='object')o.mis[k]={n:Math.max(1,num(m.n,999)),s:num(m.s,9),t:isD(m.t)?m.t:''};});
   const cap=(m,n)=>{const ks=Object.keys(m);if(ks.length>n)ks.slice(n).forEach(k=>{delete m[k];});};
@@ -1526,8 +1526,10 @@ addEventListener('hashchange',()=>route());
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}
 
 
-/* ---------- premium: a soft gate, because there are no accounts yet ---------- */
-const PRO={freeQuiz:3,freeTr:5,salt:'grammar-daily|',pay:'',hashes:["0966566fd4590046e0252bdbe7a4052ea7427b5af03e47fa358b1f0f049501d9", "25caa1cc7e0622c30fe9235bc56a04cbe580f16d544eb7c86a8319c13f925380", "29d03b7a267abbfbdfc243be34aa89dacc47021383a93ea03034079990e8c877", "3c78a73c257ee7c1516dbac1d4b189ca22a7b30f23ea8179a884440d30794e65", "66bd8a0e173663ee122d722e518bbd328cb290214cd56139962839aa4594210f", "a1622bb90d6199b8a52b7cb5208f5bcb75dd41be8e0b88c31d522480d5ef4377", "bb6960b64bb2d203d8432a5db372077f3820fb606e1a3dbcd58a76cfa463d121", "f40abaf3c0f88f1ce8ce93c885d5b2d4da8ccd646538e3835272b25dacfc59bd", "fa14185651ae3b30a799a575b6652b3e30274bb45b321e22d4335fafd3996641", "fd47119689509d6c782b4911c27ccc7fe8f2629be7cf32166b90e28215e81301"]};
+/* ---------- premium: unlocked by an access code or a paid plan (see supabase/payments.sql). The lessons are still in data.json, so this is a soft gate. ---------- */
+/* pay: your Stripe Payment Link (https://buy.stripe.com/...). Empty = payment closed.
+   manage: where payers cancel or change their plan (Link's site, or your Stripe Customer Portal login link). */
+const PRO={freeQuiz:3,freeTr:5,salt:'grammar-daily|',price:'$4.99',pay:'',manage:'https://link.com',hashes:["0966566fd4590046e0252bdbe7a4052ea7427b5af03e47fa358b1f0f049501d9", "25caa1cc7e0622c30fe9235bc56a04cbe580f16d544eb7c86a8319c13f925380", "29d03b7a267abbfbdfc243be34aa89dacc47021383a93ea03034079990e8c877", "3c78a73c257ee7c1516dbac1d4b189ca22a7b30f23ea8179a884440d30794e65", "66bd8a0e173663ee122d722e518bbd328cb290214cd56139962839aa4594210f", "a1622bb90d6199b8a52b7cb5208f5bcb75dd41be8e0b88c31d522480d5ef4377", "bb6960b64bb2d203d8432a5db372077f3820fb606e1a3dbcd58a76cfa463d121", "f40abaf3c0f88f1ce8ce93c885d5b2d4da8ccd646538e3835272b25dacfc59bd", "fa14185651ae3b30a799a575b6652b3e30274bb45b321e22d4335fafd3996641", "fd47119689509d6c782b4911c27ccc7fe8f2629be7cf32166b90e28215e81301"]};
 const isPro=()=>P.pro===1;
 function dayCount(f){const x=P[f];return x&&x.d===today()?x.n:0;}
 function dayBump(f){const x=P[f];if(!x||x.d!==today())P[f]={d:today(),n:1};else x.n++;markDirty();}
@@ -1557,8 +1559,8 @@ function sha256(ascii){
 function proUnlock(raw){
   const c=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(c.length<8){toast('Type the whole code.');return;}
-  if(PRO.hashes.includes(sha256(PRO.salt+c))){P.pro=1;markDirty();flush();_all=null;toast('Premium is on. Thank you!');route();if(AU)redeemRemote(c);}
-  else if(AU){redeemRemote(c).then(ok=>{if(ok){P.pro=1;markDirty();flush();_all=null;toast('Premium is on. Thank you!');route();}else toast('That code was not recognised. Codes look like GD-XXXX-XXXX-XXXX-XXXX. If yours is shorter, it is an old one: ask for a new code.');});}
+  if(PRO.hashes.includes(sha256(PRO.salt+c))){P.pro=1;delete P.pa;markDirty();flush();_all=null;toast('Premium is on. Thank you!');route();if(AU)redeemRemote(c);}
+  else if(AU){redeemRemote(c).then(ok=>{if(ok){P.pro=1;delete P.pa;markDirty();flush();_all=null;toast('Premium is on. Thank you!');route();}else toast('That code was not recognised. Codes look like GD-XXXX-XXXX-XXXX-XXXX. If yours is shorter, it is an old one: ask for a new code.');});}
   else toast('That code was not recognised. Codes look like GD-XXXX-XXXX-XXXX-XXXX. If yours is shorter, it is an old one: ask for a new code.');
 }
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-gopro]');if(a)closeTr();});
@@ -1581,13 +1583,20 @@ function quizStatus(){
 function trNote(){
   return isPro()?'':'<p class="muted" style="margin:6px 0 0;font-size:14px">'+trLeft()+' free online translation'+(trLeft()===1?'':'s')+' left today. <a href="#premium" data-gopro>Premium</a> has no limit.</p>';
 }
+function proBuy(){
+  if(!PRO.pay)return '<section class="panel"><h2>Get Premium</h2><p class="muted" style="margin:0 0 12px">Online payment for Premium ('+esc(PRO.price)+' a month) is not open yet, so nothing is charged. Until then, Premium can be unlocked with an access code. See <a href="refund.html">Refunds and cancelling</a>.</p><div class="row"><button class="btn" type="button" disabled>Online payment is not open yet</button></div></section>';
+  const terms='<p class="muted" style="margin:0 0 12px"><b>'+esc(PRO.price)+' a month</b> (US dollars; your bank may show it in your own currency). Sales tax or VAT is added at checkout where the law requires it, and you see the total before you pay. It renews every month until you cancel. You can cancel any time online, and Premium stays on until the end of the month you paid for. Payment is handled by Stripe and Link. See <a href="terms.html">Terms</a> and <a href="refund.html">Refunds</a>.</p>';
+  if(!AU)return '<section class="panel"><h2>Get Premium</h2>'+terms+'<p class="muted" style="margin:0 0 12px">First sign in, so that Premium is linked to your account and works on all your devices.</p><div class="row"><a class="btn primary" href="#account">Sign in to continue</a></div></section>';
+  let u;try{u=new URL(PRO.pay);if(u.protocol!=='https:')throw 0;u.searchParams.set('client_reference_id',AU.user.id);if(AU.user.email)u.searchParams.set('prefilled_email',AU.user.email);}catch(e){return '';}
+  return '<section class="panel"><h2>Get Premium</h2>'+terms+'<div class="row"><a class="btn primary" href="'+esc(u.href)+'" target="_blank" rel="noopener">Get Premium for '+esc(PRO.price)+' a month</a><button class="btn" data-act="acsync">I have paid: check my Premium</button></div><p class="muted" style="margin:10px 0 0;font-size:14px">Checkout opens in a new tab. When you have paid, come back here and tap the second button. It can take a minute.</p></section>';
+}
 function viewPremium(){
   const on=isPro();
   return '<div class="wrap"><div><h1>Premium</h1><p class="muted" style="margin-top:8px">'+(on?'Premium is on for this device. Thank you for supporting Grammar Daily.':'Lessons, flashcards, verbs, reading and your daily goal stay free. Premium adds tools that adapt to you.')+'</p></div>'+
   '<section class="panel"><h2>What Premium includes</h2><ul class="exs">'+PROF.map(f=>'<li><span><b>'+f[0]+'.</b> '+f[1]+'</span></li>').join('')+'</ul></section>'+
-  (on?'<section class="panel"><h2>Your plan</h2><p class="muted" style="margin:0 0 12px">Premium is unlocked on this device.</p>'+(CL.ent?'':'<button class="btn" data-act="prooff">Turn off Premium on this device</button>')+'</section>'
+  (on?'<section class="panel"><h2>Your plan</h2>'+(P.pa===1?'<p class="muted" style="margin:0 0 12px">You pay '+esc(PRO.price)+' a month for Premium. It renews each month until you cancel. If you cancel, Premium stays on until the end of the month you paid for.</p><div class="row">'+(PRO.manage?'<a class="btn" href="'+esc(PRO.manage)+'" target="_blank" rel="noopener">Cancel or change my plan</a>':'')+'<button class="btn" data-act="acsync">Check my plan</button></div><p class="muted" style="margin:10px 0 0;font-size:14px">Payments are handled by Stripe and Link. Your receipts come from Link by email.</p>':'<p class="muted" style="margin:0 0 12px">Premium is unlocked on this device.</p>'+(CL.ent?'':'<button class="btn" data-act="prooff">Turn off Premium on this device</button>'))+'</section>'
   :'<section class="panel"><h2>Have an access code?</h2><form id="proForm" class="row" autocomplete="off"><label for="proCode" class="vh">Access code</label><input class="fin" id="proCode" placeholder="GD-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" style="max-width:100%;width:300px"><button class="btn primary" type="submit">Unlock</button></form><p class="muted" style="margin:10px 0 0">Codes come from the site owner. '+(AU?'The code is checked on this device and on our server, so that Premium follows your account.':'The code is checked on this device and nothing is sent anywhere.')+'</p></section>'+
-   '<section class="panel"><h2>The free plan</h2><p class="muted" style="margin:0 0 12px">'+PRO.freeQuiz+' check-ups and '+PRO.freeTr+' online translations a day. Today you have '+quizLeft()+' check-ups and '+trLeft()+' translations left. Both reset tomorrow.</p><p class="muted" style="margin:0 0 12px">Premium has no price today and nothing is charged. If payment opens, the full price, with any taxes, will be shown here before you pay, and you will be able to cancel as easily as you joined. See <a href="refund.html">Refunds</a>.</p><div class="row">'+(PRO.pay?'<a class="btn primary" href="'+esc(PRO.pay)+'" target="_blank" rel="noopener">Get Premium</a>':'<button class="btn" type="button" disabled>Online payment is not open yet</button>')+'</div></section>')+'</div>';
+   '<section class="panel"><h2>The free plan</h2><p class="muted" style="margin:0">'+PRO.freeQuiz+' check-ups and '+PRO.freeTr+' online translations a day. Today you have '+quizLeft()+' check-ups and '+trLeft()+' translations left. Both reset tomorrow.</p></section>'+proBuy())+'</div>';
 }
 
 /* mistakes notebook */
@@ -1776,12 +1785,13 @@ async function syncNow(why){
     if(!AU||AU.user.id!==uid)return false;
     CL.quiet=true;
     try{
+      const pa0=P.pa===1&&ownerId()===uid;                    // Premium here came from this account (a paid plan)
       if(ownerId()&&ownerId()!==uid)P=defaults();           // another person used this device: never mix their progress
-      if(Array.isArray(rows)&&rows[0]&&rows[0].data&&typeof rows[0].data==='object'){const c=cleanP(rows[0].data);delete c.pro;P=mergeP(P,c);}
+      if(Array.isArray(rows)&&rows[0]&&rows[0].data&&typeof rows[0].data==='object'){const c=cleanP(rows[0].data);delete c.pro;delete c.pa;P=mergeP(P,c);}
       setOwner(uid);
-      try{const e=await aFetch('/rest/v1/entitlements?select=pro&limit=1');if(e.ok){const er=await aJson(e);if(AU&&AU.user.id===uid&&er&&er[0]&&er[0].pro===true){CL.ent=true;P.pro=1;}}}catch(e){}
+      try{const e=await aFetch('/rest/v1/entitlements?select=pro,source&limit=1');if(e.ok){const er=await aJson(e);if(AU&&AU.user.id===uid){if(er&&er[0]&&er[0].pro===true){CL.ent=true;P.pro=1;if(er[0].source==='stripe')P.pa=1;else delete P.pa;}else{CL.ent=false;if(pa0){P.pro=0;_all=null;}delete P.pa;}}}}catch(e){}
       if(!AU||AU.user.id!==uid)return false;
-      const out=Object.assign({},P);delete out.pro;
+      const out=Object.assign({},P);delete out.pro;delete out.pa;
       const body=JSON.stringify({user_id:uid,data:out,updated_at:new Date().toISOString()});
       if(body.length>380000)throw new Error('big');
       const w=await aFetch('/rest/v1/progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:body});
@@ -1876,7 +1886,7 @@ document.addEventListener('click',async e=>{
     else if(a==='acback'){CL.stage='';CL.err='';acctChanged();}
     else if(a==='acsync'){await syncNow('manual');}
     else if(a==='acout'){await acctSignOut();}
-    else if(a==='acdel'){if(confirm('Delete your account and the progress saved in it? This cannot be undone. Progress on this device is kept.'))await acctDelete();}
+    else if(a==='acdel'){if(confirm((P.pa===1?'You pay for Premium. Cancel your plan first (Premium page, Cancel or change my plan), or you will still be charged.\n\n':'')+'Delete your account and the progress saved in it? This cannot be undone. Progress on this device is kept.'))await acctDelete();}
   }catch(er){CL.err=er.message||'Something went wrong. Try again.';acctChanged();}
 });
 addEventListener('online',()=>{if(AU)syncNow('auto');});

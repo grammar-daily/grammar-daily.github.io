@@ -30,8 +30,9 @@ All links are relative, so it also works from a sub-folder such as `/grammar-dai
 
 The 118 main lessons, flashcards, verbs, texts and the daily goal are free. Premium adds a mistakes notebook, "Say it back" speaking practice, a module of advanced lessons, and removes the free daily limits (3 check-ups and 5 online translations a day).
 
-- There are no payments yet. Premium is unlocked with an access code, on a device or, once accounts are on, on an account.
+- Premium is unlocked with a free access code, or with a paid plan ($4.99 a month through Stripe, see `PAYMENTS-SETUP.md`). Paying needs an account.
 - Codes are made with `scripts/make_codes.py` (kept outside this repo, together with the plain list of codes). Only salted SHA-256 hashes are published inside `app.html`.
 - This is a client-side gate and can be bypassed by anyone who edits their own browser storage or reads `data.json`. Real enforcement needs accounts and a server.
-- The Premium button for paying is disabled until a payment provider is connected (`PRO.pay` in the app).
+- The Premium button for paying stays disabled until `PRO.pay` in `app.html` holds your Stripe Payment Link. `supabase/functions/stripe-webhook` switches Premium on and off for payers.
+- Before many people pay, consider moving the 8 Premium lessons out of the public `data.json` into the database, so that only Premium accounts can load them.
 
