@@ -209,6 +209,11 @@ html[data-fx-scroll="off"] .demo-track{height:auto!important}
 html[data-fx-scroll="off"] .demo-pin{position:static!important;height:auto!important;min-height:0!important;padding:56px 0!important;background:none!important}
 html[data-fx-scroll="off"] .demo :is(.demo-pin,.demo-h,.dw,.dstrike,.dfix,.dmark,.demo-rule){animation:none!important}
 html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::view-transition-new(root),html[data-fx-turn="off"]::view-transition-old(page),html[data-fx-turn="off"]::view-transition-new(page){animation:none!important}
+
+.hero{display:block!important;min-height:min(62vh,520px);padding:clamp(48px,12vh,120px) 0 40px}
+.hero .lead{max-width:30em;font-size:clamp(18px,2.4vw,22px)}
+.hero .cta{margin-top:28px}
+.hero h1{font-size:clamp(44px,7vw,84px)}
 </style>
 </head>
 <body>
@@ -218,11 +223,6 @@ html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::vi
     <nav class="nav" aria-label="Main">
       <a class="brand" href="./"><img src="icons/logo.svg" alt="" width="32" height="32"><span>Grammar Daily</span></a>
       <ul>
-        <li><a href="app.html#how">How to use</a></li>
-        <li><a href="#inside">What's inside</a></li>
-        <li><a href="#course">Course</a></li>
-        <li><a href="#install">Install</a></li>
-        <li><a href="#faq">FAQ</a></li>
         <li><a href="app.html#settings">Settings</a></li>
         <li><a class="btn primary" href="app.html#home">Start learning</a></li>
       </ul>
@@ -236,123 +236,9 @@ html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::vi
 <section class="hero">
   <div>
     <h1 aria-label="Learn English grammar in 20 minutes a day."><span class="hw"><span class="hc" style="--i:0">L</span><span class="hc" style="--i:1">e</span><span class="hc" style="--i:2">a</span><span class="hc" style="--i:3">r</span><span class="hc" style="--i:4">n</span></span> <span class="hw"><span class="hc" style="--i:6">E</span><span class="hc" style="--i:7">n</span><span class="hc" style="--i:8">g</span><span class="hc" style="--i:9">l</span><span class="hc" style="--i:10">i</span><span class="hc" style="--i:11">s</span><span class="hc" style="--i:12">h</span></span> <span class="hw"><span class="hc" style="--i:14">g</span><span class="hc" style="--i:15">r</span><span class="hc" style="--i:16">a</span><span class="hc" style="--i:17">m</span><span class="hc" style="--i:18">m</span><span class="hc" style="--i:19">a</span><span class="hc" style="--i:20">r</span></span> <span class="hw"><span class="hc" style="--i:22">i</span><span class="hc" style="--i:23">n</span></span> <span class="hw"><span class="hc" style="--i:25">2</span><span class="hc" style="--i:26">0</span></span> <span class="hw"><span class="hc" style="--i:28">m</span><span class="hc" style="--i:29">i</span><span class="hc" style="--i:30">n</span><span class="hc" style="--i:31">u</span><span class="hc" style="--i:32">t</span><span class="hc" style="--i:33">e</span><span class="hc" style="--i:34">s</span></span> <span class="hw"><span class="hc" style="--i:36">a</span></span> <span class="hw"><span class="hc" style="--i:38">d</span><span class="hc" style="--i:39">a</span><span class="hc" style="--i:40">y</span><span class="hc" style="--i:41">.</span></span></h1>
-    <p class="lead">Short lessons, flashcards that come back when you need them, irregular verbs, and texts you can listen to. It works on your iPhone, even offline, and you do not need an account.</p>
-    <div class="cta"><a class="btn primary" data-magnet href="app.html#home">Start learning, it's free</a><a class="btn" href="app.html#how">How to use</a></div>
-    <p class="facts">118 lessons, 163 irregular verbs, 903 flashcards and 12 texts to read and hear.</p>
+    <p class="lead">Short lessons and flashcards. Free, works on your phone, no account needed.</p>
+    <div class="cta"><a class="btn primary" data-magnet href="app.html#home">Start learning</a></div>
   </div>
-  <figure class="sheet" data-tilt role="img" aria-label="A sample lesson. Present perfect, news. Use has or have with the past form for news about now. Example: She has just left. Common mistake: She have just left, corrected to She has just left.">
-    <div class="ruled" aria-hidden="true">
-      <p class="st">Present perfect: news</p>
-      <p class="sr">Use <mark>has</mark> or <mark>have</mark> and the past form for news about now.</p>
-      <p class="sx">She <mark>has just</mark> left.</p>
-      <p class="sm">She <span class="bad"><span class="x">have</span><svg class="fxs" viewBox="0 0 64 40" aria-hidden="true"><text x="4" y="28">has</text><path class="car" d="M32 33v6"/></svg><svg class="pen" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28L9 17L23 3L29 9L15 23Z" fill="#16181B"/><path d="M4 28L9 17L15 23Z" fill="#B42318"/></svg></span> just left.</p>
-    </div>
-    <figcaption class="cap">A real lesson page marks the rule, the key words and the common mistake like this.</figcaption>
-  </figure>
-</section>
-
-<section class="demo" id="demo" aria-labelledby="demo-h">
-  <div class="demo-track">
-    <div class="demo-pin">
-      <h2 id="demo-h" class="demo-h">Watch a sentence get fixed</h2>
-      <p class="demo-s" role="img" aria-label="She have just left, corrected to: She has just left.">
-        <span class="dw" style="--x:-46vw;--y:-22vh;--r:-24deg" aria-hidden="true">She</span>
-        <span class="dw dbad" style="--x:38vw;--y:-30vh;--r:18deg" aria-hidden="true"><span class="dstrike">have</span><span class="dfix">has</span></span>
-        <span class="dw" style="--x:-30vw;--y:34vh;--r:-12deg" aria-hidden="true"><mark class="dmark">just</mark></span>
-        <span class="dw" style="--x:44vw;--y:26vh;--r:22deg" aria-hidden="true">left.</span>
-      </p>
-      <p class="demo-rule">News about now uses <b>has</b> or <b>have</b> and the past form: she <b>has just left</b>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band cols" id="inside">
-  <div class="intro"><h2>Everything you need to practise, in one place</h2><p>Each part is small on purpose. Open it, do a little, and come back tomorrow.</p></div>
-  <dl class="feat">
-    <div><dt>Short, clear lessons</dt><dd>118 lessons in 22 topics. Each one has the rule with the key words marked, examples, a common mistake and four quick practice lines.</dd></div>
-    <div><dt>Flashcards that come back</dt><dd>Cards you miss return today. Cards you know return after 1, 2, 4, 8 days and longer, so you spend time on what you forget.</dd></div>
-    <div><dt>Hear everything</dt><dd>Every rule, example and card has a sound button. Tap any word to hear it, and underline the words you want to remember.</dd></div>
-    <div><dt>Irregular verbs, properly</dt><dd>163 irregular verbs in six groups with sounds, pronunciation symbols and Russian translations. Plus a typed verb test, spelling rules and phrasal verbs.</dd></div>
-    <div><dt>A daily goal you can see</dt><dd>Pick 10 to 60 minutes. A ring fills while you study, and a calendar shows every day you reached your goal, plus your streak.</dd></div>
-    <div><dt>Read, listen, check</dt><dd>12 short texts you can listen to sentence by sentence, each with questions. A check-up for every module tests what you learned.</dd></div>
-    <div><dt>Find your level</dt><dd>Ten quick questions show which lesson to start with. A 60-second speed round asks: is this sentence right or wrong?</dd></div>
-    <div><dt>Explained in your language</dt><dd>Have a lesson rule translated into your own language, only when you ask. Share a sentence of the day as a picture.</dd></div>
-    <div><dt>For teachers</dt><dd>Tick the lessons for your class and share one link. Print a worksheet with an answer key. Students need no account.</dd></div>
-  </dl>
-</section>
-
-<section class="band" id="how">
-  <div class="sech"><h2>A good day takes about 20 minutes</h2><p><a href="app.html#how">See the full How to use guide</a></p></div>
-  <ol class="seq">
-    <li><h3>Review your cards</h3><p>Start with today's flashcards. A few minutes, with sound, and the ones you miss come back.</p></li>
-    <li><h3>Learn one thing</h3><p>Open a lesson that matches what you need. Read the rule, listen to the examples, try the practice lines.</p></li>
-    <li><h3>Use it</h3><p>Read and listen to a short text, or take a check-up. Then mark the lesson as learned.</p></li>
-  </ol>
-</section>
-
-<section class="band" id="course">
-  <div class="sech"><h2>The course: 22 topics, beginner to intermediate</h2><p>You do not have to go in order. Open the topic you need. Levels are approximate and follow the common European scale (A1 to B1).</p></div>
-  <div class="lvl"><h3>Level A1 <span>Beginner</span></h3><ul class="topics"><li><a href="app.html#sec-be-and-have"><span class="t">Be and have</span><span class="n">3 lessons</span><span class="d">Say who you are, what things are, and what you have.</span></a></li>
-<li><a href="app.html#sec-naming-things-a-an-the"><span class="t">Naming things: a, an, the</span><span class="n">8 lessons</span><span class="d">Choose a, an, the or nothing, and make plurals.</span></a></li>
-<li><a href="app.html#sec-pronouns-and-owners"><span class="t">Pronouns and owners</span><span class="n">7 lessons</span><span class="d">I or me? My or mine? Say who something belongs to.</span></a></li>
-<li><a href="app.html#sec-every-day-the-present"><span class="t">Every day: the present</span><span class="n">7 lessons</span><span class="d">Talk about habits, facts and what is happening now.</span></a></li>
-<li><a href="app.html#sec-in-on-at-time-and-place"><span class="t">In, on, at: time and place</span><span class="n">8 lessons</span><span class="d">Small words that say when and where.</span></a></li>
-<li><a href="app.html#sec-yesterday-the-past"><span class="t">Yesterday: the past</span><span class="n">7 lessons</span><span class="d">Say what happened, what you were doing, and what you used to do.</span></a></li>
-<li><a href="app.html#sec-short-forms-and-spelling"><span class="t">Short forms and spelling</span><span class="n">3 lessons</span><span class="d">Reference pages you can open any time.</span></a></li></ul></div><div class="lvl"><h3>Level A2 <span>Elementary</span></h3><ul class="topics"><li><a href="app.html#sec-asking-questions"><span class="t">Asking questions</span><span class="n">6 lessons</span><span class="d">Make questions about people, things, places and time.</span></a></li>
-<li><a href="app.html#sec-short-answers-and-agreeing"><span class="t">Short answers and agreeing</span><span class="n">5 lessons</span><span class="d">Answer briefly, show interest and agree or disagree.</span></a></li>
-<li><a href="app.html#sec-plans-and-the-future"><span class="t">Plans and the future</span><span class="n">4 lessons</span><span class="d">Talk about arrangements, plans, decisions and offers.</span></a></li>
-<li><a href="app.html#sec-can-must-should-and-friends"><span class="t">Can, must, should and friends</span><span class="n">7 lessons</span><span class="d">Ability, permission, advice, rules, offers and suggestions.</span></a></li>
-<li><a href="app.html#sec-how-much-how-many"><span class="t">How much, how many</span><span class="n">11 lessons</span><span class="d">Countable and uncountable words, and the small words for amounts.</span></a></li>
-<li><a href="app.html#sec-describing-and-comparing"><span class="t">Describing and comparing</span><span class="n">8 lessons</span><span class="d">Adjectives, adverbs, comparing things, enough and too.</span></a></li>
-<li><a href="app.html#sec-there-is-and-it-is"><span class="t">There is and it is</span><span class="n">3 lessons</span><span class="d">Say what exists, and talk about time, weather and distance.</span></a></li>
-<li><a href="app.html#sec-verb-patterns-to-or-ing"><span class="t">Verb patterns: to or -ing</span><span class="n">3 lessons</span><span class="d">Which verbs are followed by to, and which by -ing.</span></a></li>
-<li><a href="app.html#sec-go-get-do-make-have"><span class="t">Go, get, do, make, have</span><span class="n">4 lessons</span><span class="d">Five very common verbs and the phrases they make.</span></a></li>
-<li><a href="app.html#sec-prepositions-with-words"><span class="t">Prepositions with words</span><span class="n">3 lessons</span><span class="d">Words that need a particular preposition.</span></a></li>
-<li><a href="app.html#sec-phrasal-verbs"><span class="t">Phrasal verbs</span><span class="n">2 lessons</span><span class="d">Verbs with a small word, like put on and run away.</span></a></li></ul></div><div class="lvl"><h3>Level B1 <span>Intermediate</span></h3><ul class="topics"><li><a href="app.html#sec-experience-and-news-present-perfect"><span class="t">Experience and news: present perfect</span><span class="n">6 lessons</span><span class="d">Connect the past to now.</span></a></li>
-<li><a href="app.html#sec-linking-ideas"><span class="t">Linking ideas</span><span class="n">6 lessons</span><span class="d">Join sentences with and, because, when, if and who.</span></a></li>
-<li><a href="app.html#sec-the-passive"><span class="t">The passive</span><span class="n">3 lessons</span><span class="d">Say what happens to things, not who does it.</span></a></li>
-<li><a href="app.html#sec-word-order-and-reported-speech"><span class="t">Word order and reported speech</span><span class="n">4 lessons</span><span class="d">Put words in the right order and report what people said.</span></a></li></ul></div>
-</section>
-
-<section class="band cols" id="install">
-  <div class="intro"><h2>Put it on your iPhone</h2><p>Grammar Daily is a web app. Add it to your Home Screen and it opens full screen, with its own icon, and works without an internet connection.</p></div>
-  <div>
-    <ol class="steps">
-      <li><span>Open this page in <b>Safari</b>.</span></li>
-      <li><span>Tap the <b>Share</b> button, the square with an arrow.</span></li>
-      <li><span>Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</span></li>
-    </ol>
-    <p class="fine">On Android, use the browser menu and choose Install app. On a computer, use the install icon in the address bar of Chrome or Edge. <a href="app.html#backup">More about install and backup</a>.</p>
-  </div>
-</section>
-
-<section class="band cols" id="privacy">
-  <div class="intro"><h2>Private by design</h2></div>
-  <div>
-    <p>No ads. An account is optional. Visits are counted only if you say yes in the cookie banner, and you can change your mind at any time. Your progress is saved on your own device, and in your account if you choose to sign in. You can also save a backup file whenever you like. Apart from that, things leave your device only when you press Translate (the word, sentence or lesson rule you chose goes to a free translation service) or when your browser listens for the Premium speaking practice.</p>
-    <p class="fine">Grammar Daily asks for an email address only if you choose to make an account. Fonts and sounds come from the site and your device, not from other companies. <a href="privacy.html">Read the short privacy page.</a></p>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="sech"><h2>Questions</h2></div>
-  <div class="faq">
-    <details><summary>Is it free?</summary><p>Yes, to start. All the main lessons, flashcards, verb lists, texts and your daily goal are free. A few extras, such as a mistakes notebook, speaking practice and advanced lessons, are part of Premium, and the free plan has a daily limit on check-ups and online translations. Reach your daily goal 30 days in a row and Premium unlocks for free.</p></details>
-    <details><summary>Do I need an account?</summary><p>No. Your progress is stored in your browser on your device. If you want it on every device, sign in (optional) and it is also saved to your account. Without an account, open Backup &amp; install in the app, save a backup file, and restore it on the other device.</p></details>
-    <details><summary>Does it work offline?</summary><p>Yes, after you have opened it once with a connection. Add it to your Home Screen for the best result. Read-aloud uses the voices built into your device.</p></details>
-    <details><summary>What level is it for?</summary><p>From beginner to intermediate, roughly A1 to B1. The lessons are short summaries with examples. They are meant for practice and review, so if a rule is new to you, read it slowly and listen to the examples.</p></details>
-    <details><summary>Is there a translator?</summary><p>Yes, between English and Russian. Tap Translate at the top, tap a word in a lesson and choose Translate, or use "Translate this card" while you practise flashcards. You can save a word with its meaning to My words. Verbs from the verb list are answered on your device. Anything else is sent to a free translation service, only when you press Translate. Inside a lesson, "Explain in my language" can also put the rule into about 20 other languages.</p></details>
-    <details><summary>Will it remind me to study?</summary><p>Yes, in two ways. While the site is open, a bar at the top reminds you until you reach your daily goal. For a reminder on your phone, add a repeating event to your calendar from the Backup &amp; install page. A website cannot send notifications when it is closed unless it keeps your data on a server, and this one does not.</p></details>
-    <details><summary>How is my 20 minutes counted?</summary><p>The timer counts while you are using the app: tapping, typing or scrolling. It pauses when the page is hidden or after one minute without activity. You can change the goal from 10 to 60 minutes.</p></details>
-    <details><summary>Why did my progress disappear?</summary><p>Browsers can clear saved data if you clear your history, or if Safari has not opened a site for about a week. Installing the app to your Home Screen helps, and a backup file always lets you restore everything.</p></details>
-    <details><summary>Do the sounds need the internet?</summary><p>No. The app uses the English voices already on your phone or computer. You can choose faster or slower speech at the top of the page.</p></details>
-  
-  </div>
-</section>
-
-<section class="closing">
-  <div><h2>Ready for today's 20 minutes?</h2><p>Open the app, pick a lesson, and start. Tomorrow it will remember where you stopped.</p></div>
-  <a class="btn primary" data-magnet href="app.html#home">Start learning</a>
 </section>
 
 </div>
