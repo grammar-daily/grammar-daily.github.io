@@ -279,6 +279,7 @@ background-color:var(--sheet);background-image:linear-gradient(var(--card-red),v
 @media print{.top,.side,#scrim,#nudge,.noprint,.toast,#gdNotice,#trDlg{display:none!important}.app{display:block;height:auto}main{overflow:visible;padding:0;background:none}html,body{height:auto;background:#fff;color:#000}.panel{border:0;padding:0 0 12px;break-inside:avoid-page}.wshead{display:block;margin-bottom:16px}.wskey{break-before:page}}
 
 .optset{border:0;margin:0;padding:0}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .sopt{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer}
 .sopt:first-child{border-top:0}
 .sopt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
@@ -303,6 +304,7 @@ html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::vi
       <button id="underBtn" class="chip" aria-pressed="true" title="Underline the key words in each lesson">Underline key words</button>
       <button id="rateBtn" class="chip" title="Change how fast words are read aloud">Voice speed 1x</button>
       <button id="acctBtn" class="chip" hidden>Sign in</button>
+      <a id="setBtn" class="chip" href="#settings" title="Colours and animations">Settings</a>
       <button id="trBtn" class="chip" aria-haspopup="dialog" title="Translate a word or sentence between English and Russian">Translate</button>
       <a href="#calendar" class="goal" id="goal" aria-label="0 / 20 min, study time today">
         <svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle class="bg" cx="16" cy="16" r="12"/><circle class="fg" id="goalFg" cx="16" cy="16" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"/></svg>

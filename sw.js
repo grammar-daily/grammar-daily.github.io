@@ -1,7 +1,7 @@
 /* Grammar Daily service worker. Makes the site work offline.
    Pages and lesson data: try the network first (so updates show up), fall back to the saved copy.
-   Fonts and icons: saved copy first. Build: bc75466ae0 */
-const CACHE = 'grammar-daily-bc75466ae0';
+   Fonts and icons: saved copy first. Build: 3c8c9d5811 */
+const CACHE = 'grammar-daily-3c8c9d5811';
 const abs = p => new URL(p, self.registration.scope).href;
 const SHELL = ['./', 'index.html', 'app.html', 'privacy.html', 'terms.html', 'refund.html', 'cookies.html', 'licenses.html', 'accessibility.html', '404.html', 'data.json', 'manifest.webmanifest',
   'legal.css', 'fx.js', 'settings.js', 'fonts/fonts.css', 'fonts/literata-latin-400-normal.woff2', 'fonts/literata-latin-400-italic.woff2', 'fonts/literata-latin-600-normal.woff2', 'fonts/literata-latin-700-normal.woff2',
