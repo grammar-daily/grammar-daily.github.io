@@ -33,14 +33,14 @@
 <style>:root{--bg:#FBFBF9;--sheet:#FFFFFF;--fill:#F1F1ED;--ink:#16181B;--muted:#585C63;--line:#D9D8D1;--accent:#1C4DB5;--on-accent:#FFFFFF;--mark:#FFE16B;--pen:#B42318;--good:#17663F;
 --serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#121416;--sheet:#1A1D20;--fill:#212528;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;--mark:rgba(255,214,64,.36);--pen:#FF9288;--good:#6FD3A0;color-scheme:dark}}@view-transition{navigation:auto}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
-::view-transition-old(root){animation:vt-out .14s ease both}
-::view-transition-new(root){animation:vt-in .24s cubic-bezier(.2,.7,.2,1) both}
+@keyframes turn-out{to{transform:perspective(2400px) rotateY(-100deg);filter:brightness(.6)}}
+@keyframes turn-under{from{filter:brightness(.78);transform:scale(.985)}}
+::view-transition-old(root){animation:turn-out .62s cubic-bezier(.65,0,.3,1) both;transform-origin:0 50%;z-index:2;mix-blend-mode:normal}
+::view-transition-new(root){animation:turn-under .62s ease both;z-index:1;mix-blend-mode:normal}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans)}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 a{color:inherit;text-underline-offset:3px}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
@@ -66,6 +66,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding:76px 0 72px}
 .hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.04;letter-spacing:-.012em}
+.hw{display:inline-block;overflow:clip;overflow-clip-margin:0;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}
+.sheet{transform-style:flat;position:relative}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 55%);opacity:calc(var(--g,0)*.45);transition:opacity .3s}
 .lead{font-size:20px;margin-top:22px;max-width:31em;color:var(--muted)}
 .cta{display:flex;gap:12px 14px;flex-wrap:wrap;margin-top:30px}
 .facts{margin-top:26px;color:var(--muted);font-size:16px;max-width:34em}
@@ -78,17 +81,58 @@ mark{background:var(--mark);color:inherit;padding:0 .12em;border-radius:2px;-web
 .sheet .sm{margin-top:36px}
 .bad{position:relative;display:inline-block;color:var(--muted)}
 .x{display:inline-block;position:relative;background:linear-gradient(var(--pen),var(--pen)) 0 55%/100% 2px no-repeat}
-.fx{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:-6px;font:italic 400 22px/1 var(--serif);color:var(--pen);white-space:nowrap}
-.fx::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:7px;background:var(--pen);transform:translateX(-50%)}
+.fxs{position:absolute;left:50%;bottom:100%;width:64px;height:40px;margin:0 0 -10px -32px;overflow:visible}
+.fxs text{font:italic 400 30px var(--serif);fill:var(--pen);stroke:var(--pen);stroke-width:.7}
+.fxs .car{stroke:var(--pen);stroke-width:1.6;fill:none}
+.pen{position:absolute;width:30px;height:30px;left:0;top:55%;margin:-26px 0 0 -4px;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));transform:rotate(-8deg)}
 .cap{margin-top:16px;font:400 15px/1.5 var(--sans);color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){
-.x{animation:strike .5s .9s var(--ease) both}
-.fx{animation:inked .35s 1.35s var(--ease) both}
-.sheet mark{animation:hl .6s .35s var(--ease) both}
+.x{animation:strike .75s 1.5s cubic-bezier(.5,0,.3,1) both}
+.fxs text{stroke-dasharray:260;animation:draw 1s 2.75s linear both}
+.fxs .car{animation:inked .3s 3.6s ease both}
+.pen{animation:pen 3.3s 1.4s cubic-bezier(.4,0,.2,1) both}
+.sheet mark{animation:hl .7s .7s var(--ease) both}
 @keyframes strike{from{background-size:0 2px}}
-@keyframes inked{from{opacity:0;transform:translateX(-50%) translateY(4px)}}
+@keyframes draw{0%{stroke-dashoffset:260;fill-opacity:0}72%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes inked{from{opacity:0}}
 @keyframes hl{from{background-size:0 100%}}
+@keyframes pen{0%{opacity:0;left:-8%;top:30%}6%{opacity:1;left:-4%;top:55%}28%{opacity:1;left:104%;top:55%}46%{opacity:1;left:50%;top:-34px}80%{opacity:1;left:84%;top:-38px}92%{opacity:1;left:62%;top:-30px}100%{opacity:0;left:110%;top:-60px}}
+.hc{display:inline-block;animation:rise .9s calc(var(--i)*26ms + .05s) cubic-bezier(.2,1.25,.3,1) both}
+@keyframes rise{from{translate:0 115%;rotate:7deg;opacity:0}}
 .sheet mark{background:linear-gradient(var(--mark),var(--mark)) 0 0/100% 100% no-repeat}
+}
+
+.demo{margin-top:40px}
+.demo-pin{padding:56px 0;display:flex;flex-direction:column;gap:20px}
+.demo-h{font-size:clamp(22px,3vw,30px);color:var(--muted);font-weight:600}
+.demo-s{font:600 clamp(40px,9vw,112px)/1.14 var(--serif);letter-spacing:-.015em;display:flex;flex-wrap:wrap;gap:0 .28em;margin-top:.5em}
+.dw{display:inline-block;position:relative}
+.dstrike{display:inline-block;color:var(--muted);background:linear-gradient(var(--pen),var(--pen)) 0 55%/100% .07em no-repeat}
+.dfix{position:absolute;left:50%;bottom:92%;translate:-50% 0;font:italic 400 .5em/1 var(--serif);color:var(--pen);white-space:nowrap}
+.dmark{background:linear-gradient(var(--mark),var(--mark)) 0 0/100% 100% no-repeat;color:inherit;padding:0 .08em;border-radius:2px}
+.demo-rule{font:400 clamp(18px,2.2vw,24px)/1.5 var(--serif);max-width:30em;color:var(--ink)}.demo-rule b{font-weight:700}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.demo{margin-inline:calc(50% - 50vw);margin-top:20px}
+.demo-track{height:380vh;view-timeline:--demo block}
+.demo-pin{position:sticky;top:0;height:100vh;min-height:540px;padding:0 max(24px,calc(50vw - 516px));justify-content:center;gap:26px;overflow:clip;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 71px,color-mix(in srgb,var(--line) 75%,transparent) 71px 72px);animation:paper linear both;animation-timeline:--demo;animation-range:cover 22% cover 78%}
+@keyframes paper{from{background-position:0 0}to{background-position:0 -432px}}
+.dw{animation:gather linear both;animation-timeline:--demo;animation-range:cover 24% cover 46%}
+@keyframes gather{from{translate:var(--x) var(--y);rotate:var(--r);scale:1.8;opacity:0;filter:blur(16px)}55%{opacity:1}to{translate:0 0;rotate:0deg;scale:1;filter:blur(0)}}
+.dstrike{animation:strike2 linear both;animation-timeline:--demo;animation-range:cover 48% cover 55%}
+@keyframes strike2{from{background-size:0 .07em;color:var(--ink)}}
+.dfix{animation:fixin linear both;animation-timeline:--demo;animation-range:cover 55% cover 64%}
+@keyframes fixin{from{translate:-50% -110px;rotate:-16deg;scale:.5;opacity:0}60%{opacity:1}}
+.dmark{animation:sweep linear both;animation-timeline:--demo;animation-range:cover 64% cover 72%}
+@keyframes sweep{from{background-size:0 100%}}
+.demo-rule{animation:ruleup linear both;animation-timeline:--demo;animation-range:cover 70% cover 77%}
+@keyframes ruleup{from{opacity:0;translate:0 24px}}
+.demo-h{animation:fadeh linear both;animation-timeline:--demo;animation-range:cover 18% cover 26%}
+@keyframes fadeh{from{opacity:0}}
+}}
+@media (prefers-reduced-motion:no-preference){
+.topics .t{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease),color .15s}
+.topics a:hover .t{background-size:100% 2px;text-decoration:none}
 }
 
 .band{padding-top:96px}
@@ -181,20 +225,35 @@ footer a{display:inline-block;padding:8px 0;text-underline-offset:3px}
 
 <section class="hero">
   <div>
-    <h1>Learn English grammar in 20 minutes a day.</h1>
+    <h1 aria-label="Learn English grammar in 20 minutes a day."><span class="hw"><span class="hc" style="--i:0">L</span><span class="hc" style="--i:1">e</span><span class="hc" style="--i:2">a</span><span class="hc" style="--i:3">r</span><span class="hc" style="--i:4">n</span></span> <span class="hw"><span class="hc" style="--i:6">E</span><span class="hc" style="--i:7">n</span><span class="hc" style="--i:8">g</span><span class="hc" style="--i:9">l</span><span class="hc" style="--i:10">i</span><span class="hc" style="--i:11">s</span><span class="hc" style="--i:12">h</span></span> <span class="hw"><span class="hc" style="--i:14">g</span><span class="hc" style="--i:15">r</span><span class="hc" style="--i:16">a</span><span class="hc" style="--i:17">m</span><span class="hc" style="--i:18">m</span><span class="hc" style="--i:19">a</span><span class="hc" style="--i:20">r</span></span> <span class="hw"><span class="hc" style="--i:22">i</span><span class="hc" style="--i:23">n</span></span> <span class="hw"><span class="hc" style="--i:25">2</span><span class="hc" style="--i:26">0</span></span> <span class="hw"><span class="hc" style="--i:28">m</span><span class="hc" style="--i:29">i</span><span class="hc" style="--i:30">n</span><span class="hc" style="--i:31">u</span><span class="hc" style="--i:32">t</span><span class="hc" style="--i:33">e</span><span class="hc" style="--i:34">s</span></span> <span class="hw"><span class="hc" style="--i:36">a</span></span> <span class="hw"><span class="hc" style="--i:38">d</span><span class="hc" style="--i:39">a</span><span class="hc" style="--i:40">y</span><span class="hc" style="--i:41">.</span></span></h1>
     <p class="lead">Short lessons, flashcards that come back when you need them, irregular verbs, and texts you can listen to. It works on your iPhone, even offline, and you do not need an account.</p>
-    <div class="cta"><a class="btn primary" href="app.html#home">Start learning, it's free</a><a class="btn" href="app.html#how">How to use</a></div>
+    <div class="cta"><a class="btn primary" data-magnet href="app.html#home">Start learning, it's free</a><a class="btn" href="app.html#how">How to use</a></div>
     <p class="facts">118 lessons, 163 irregular verbs, 903 flashcards and 12 texts to read and hear.</p>
   </div>
-  <figure class="sheet" role="img" aria-label="A sample lesson. Present perfect, news. Use has or have with the past form for news about now. Example: She has just left. Common mistake: She have just left, corrected to She has just left.">
+  <figure class="sheet" data-tilt role="img" aria-label="A sample lesson. Present perfect, news. Use has or have with the past form for news about now. Example: She has just left. Common mistake: She have just left, corrected to She has just left.">
     <div class="ruled" aria-hidden="true">
       <p class="st">Present perfect: news</p>
       <p class="sr">Use <mark>has</mark> or <mark>have</mark> and the past form for news about now.</p>
       <p class="sx">She <mark>has just</mark> left.</p>
-      <p class="sm">She <span class="bad"><span class="x">have</span><span class="fx">has</span></span> just left.</p>
+      <p class="sm">She <span class="bad"><span class="x">have</span><svg class="fxs" viewBox="0 0 64 40" aria-hidden="true"><text x="4" y="28">has</text><path class="car" d="M32 33v6"/></svg><svg class="pen" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28L9 17L23 3L29 9L15 23Z" fill="#16181B"/><path d="M4 28L9 17L15 23Z" fill="#B42318"/></svg></span> just left.</p>
     </div>
     <figcaption class="cap">A real lesson page marks the rule, the key words and the common mistake like this.</figcaption>
   </figure>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-h">
+  <div class="demo-track">
+    <div class="demo-pin">
+      <h2 id="demo-h" class="demo-h">Watch a sentence get fixed</h2>
+      <p class="demo-s" role="img" aria-label="She have just left, corrected to: She has just left.">
+        <span class="dw" style="--x:-46vw;--y:-22vh;--r:-24deg" aria-hidden="true">She</span>
+        <span class="dw dbad" style="--x:38vw;--y:-30vh;--r:18deg" aria-hidden="true"><span class="dstrike">have</span><span class="dfix">has</span></span>
+        <span class="dw" style="--x:-30vw;--y:34vh;--r:-12deg" aria-hidden="true"><mark class="dmark">just</mark></span>
+        <span class="dw" style="--x:44vw;--y:26vh;--r:22deg" aria-hidden="true">left.</span>
+      </p>
+      <p class="demo-rule">News about now uses <b>has</b> or <b>have</b> and the past form: she <b>has just left</b>.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band cols" id="inside">
@@ -283,7 +342,7 @@ footer a{display:inline-block;padding:8px 0;text-underline-offset:3px}
 
 <section class="closing">
   <div><h2>Ready for today's 20 minutes?</h2><p>Open the app, pick a lesson, and start. Tomorrow it will remember where you stopped.</p></div>
-  <a class="btn primary" href="app.html#home">Start learning</a>
+  <a class="btn primary" data-magnet href="app.html#home">Start learning</a>
 </section>
 
 </div>
@@ -296,6 +355,7 @@ footer a{display:inline-block;padding:8px 0;text-underline-offset:3px}
     </ul>
   </div>
 </footer>
+<script src="fx.js" defer></script>
 <div id="gdNotice" class="gdn" role="region" aria-label="Cookie choice" hidden>
 <p><b>Can we count your visit?</b> If you accept, a small cookie with a random number lets us count visits and which pages are used. It holds no name, email or lessons. Nothing is counted unless you accept. <a href="privacy.html">Privacy</a> and <a href="cookies.html">cookies and storage</a>.</p>
 <div class="gdb"><button type="button" id="gdNoticeNo">Decline</button><button type="button" id="gdNoticeOk">Accept</button></div>

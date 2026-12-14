@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side .nm{display:flex;align-items:center;gap:9px}
 .dot{display:none}
 .sidefoot{display:flex;flex-wrap:wrap;gap:2px 16px;padding:18px 12px 0;font-size:13px}.sidefoot a{color:var(--muted);padding:6px 0}
-main{overflow:auto;padding:30px clamp(16px,4vw,48px) 90px;view-transition-name:page}
+main{overflow:auto;background:var(--bg);padding:30px clamp(16px,4vw,48px) 90px;view-transition-name:page}
 .wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .panel{border-top:1px solid var(--line);padding:18px 0 4px}
 .panel.tip{border:0;background:var(--warn-soft);border-radius:4px;padding:14px 16px}
@@ -144,6 +144,8 @@ body.nokey .k{background:none;padding:0;font-weight:inherit}
 .list a.t:hover{color:var(--accent)}
 .fin{width:100%;min-height:44px;padding:8px 14px;border:1.5px solid var(--edge);border-radius:4px;background:var(--sheet);color:var(--ink);font:inherit}
 .flip{perspective:1400px}
+.flip{position:relative}
+.flip::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:4px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.5),transparent 55%);opacity:calc(var(--g,0)*.35);transition:opacity .3s}
 .flipin{display:grid;transition:transform .45s var(--ease);transform-style:preserve-3d}
 .flip.on .flipin{transform:rotateY(180deg)}
 .face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:4px;padding:72px 28px 28px;min-height:310px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;
@@ -250,8 +252,12 @@ background-color:var(--sheet);background-image:linear-gradient(var(--card-red),v
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 ::view-transition-old(root){animation:vt-out .14s ease both}
 ::view-transition-new(root){animation:vt-fade .2s ease both}
-::view-transition-old(page){animation:vt-out .12s ease both}
-::view-transition-new(page){animation:vt-in .24s var(--ease) both}
+@keyframes turn-out{to{transform:perspective(2000px) rotateY(-100deg);filter:brightness(.6)}}
+@keyframes turn-under{from{filter:brightness(.78);transform:scale(.985)}}
+::view-transition-old(page){animation:turn-out .5s cubic-bezier(.65,0,.3,1) both;transform-origin:0 50%;z-index:2;mix-blend-mode:normal}
+::view-transition-new(page){animation:turn-under .5s ease both;z-index:1;mix-blend-mode:normal}
+@keyframes pop{0%{scale:1}35%{scale:1.12}100%{scale:1}}
+.ringbig.done{animation:pop .8s cubic-bezier(.2,1.4,.3,1) both}
 .spk.on{animation:pulse 1s infinite}
 .btn,.chip,.opt,.nav1 a,.side li a,.side summary,.mini,.tabs a,.cd,.spk,.goal,.results a{transition:background-color .15s,border-color .15s,color .15s}
 .btn:active,.chip:active,.opt:active{transform:translateY(1px)}
@@ -2201,5 +2207,6 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error('data');return r.json();}).
 }).catch(()=>{$('#main').innerHTML='<div class="wrap"><p class="err">The lessons could not load. Reload the page to try again.</p></div>';});
 })();
 </script>
+<script src="fx.js" defer></script>
 </body>
 </html>
