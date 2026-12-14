@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-1THXtuThO72jMFt3skwtBudcYQC2qD4D+W6JUgP+C/E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-yfpLX+uh8etfvGLBdP5cxQM7ORJHM5JFXVJ+qaffIAg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <script src="settings.js"></script>
 <meta name="robots" content="noindex">
@@ -1063,7 +1063,7 @@ function viewHow(){
   '<li><span><b>Speed round.</b> Is the sentence right or wrong? Answer as many as you can in 60 seconds, or practise without a timer.</span>'+go('#speed','Speed round')+'</li>'+
   '<li><span><b>Explain in my language.</b> Inside a lesson, translate the rule into your own language.</span></li>'+
   '<li><span><b>Sentence of the day.</b> On Home. Share it as a picture.</span>'+go('#home','Home')+'</li>'+
-  '<li><span><b>For teachers.</b> Pick lessons, send one link to your class, or print a worksheet.</span>'+go('#teach','For teachers')+'</li></ul></section>'+
+  '<li><span><b>For teachers (Premium).</b> Pick lessons, send one link to your class, or print a worksheet.</span>'+go('#teach','For teachers')+'</li></ul></section>'+
   '<section class="panel"><h2>The menu on the left</h2><p class="muted">On a phone, tap the three-line button at the top left to open it. Tap any item to go there.</p><ul class="exs">'+
   '<li><span><b>Home.</b> Today\'s plan, your calendar and all the lesson modules.</span></li>'+
   '<li><span><b>Flashcards.</b> Review cards. The number is how many are due today.</span></li>'+
@@ -1111,6 +1111,7 @@ function setTitle(h){
   else if(h.startsWith('sec-')){const m=D.sections.find(x=>x.slug===h.slice(4));if(m)t=m.name;}
   else if(h.startsWith('read-')){const r=(D.reads||[]).find(x=>x.id===h.slice(5));if(r)t=r.title;}
   else if(h.startsWith('teach-print-'))t='Worksheet';
+  else if(h.startsWith('teach-list-'))t='Lesson list';
   else if(h.startsWith('class-'))t='Lessons from your teacher';
   else if(T[h])t=T[h];
   document.title=(t?t+' · ':'')+'Grammar Daily';
@@ -1300,46 +1301,88 @@ function viewSpeed(){
   '<div class="row"><button class="btn" data-act="spdstop">Stop</button></div></div>';
 }
 
-/* ---------- teacher mode: pick lessons, share a link, print a worksheet ---------- */
-function teachIds(str){return String(str||'').split('.').filter((x,i,a)=>D.units[x]&&!D.units[x].prem&&a.indexOf(x)===i).slice(0,60);}
-function teachName(raw){let n='';try{n=decodeURIComponent(String(raw||''));}catch(e){n='';}return n.replace(/[^\p{L}\p{N} .,'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);}
-function teachParse(rest){const k=rest.indexOf('~');return {ids:teachIds(k<0?rest:rest.slice(0,k)),name:k<0?'':teachName(rest.slice(k+1))};}
-function teachLink(){
-  const ids=[...(S.teach||new Set())].filter(x=>D.units[x]).sort((a,b)=>a-b),nm=teachName(S.teachName||'');
-  if(!ids.length)return '';
-  return location.origin+location.pathname+'#class-'+ids.join('.')+(nm?'~'+encodeURIComponent(nm):'');
+/* ---------- teacher mode: pick lessons, share a link, print a worksheet or a lesson list ---------- */
+const isTeacher=()=>P.pro===1;
+function teachLocked(){
+  return '<div class="wrap"><div><span class="pill">Premium</span><h1 style="margin-top:8px">For teachers</h1></div><section class="panel"><p style="margin:0">The teacher tools are part of Premium. They are not in the free plan, and the free 30-day unlock does not include them.</p>'+
+  '<ul class="exs" style="margin-top:12px"><li><span>Pick lessons, or a whole level, and send your class one link.</span></li><li><span>Add a finish-by date and a short note for students.</span></li><li><span>Print worksheets, with or without the rules and an answer page.</span></li><li><span>Print a one-page lesson list to hand out.</span></li></ul>'+
+  '<p class="muted" style="margin:12px 0 0">You get them with a paid plan or an access code from the site owner. Students who open a link from their teacher do not need Premium.</p><div class="row" style="margin-top:14px"><a class="btn primary" href="#premium">See Premium</a><a class="btn" href="#home">Back to Home</a></div></section></div>';
 }
+function teachIds(str){return String(str||'').split('.').filter((x,i,a)=>D.units[x]&&!D.units[x].prem&&a.indexOf(x)===i).slice(0,60);}
+function teachName(raw,max){let n='';try{n=decodeURIComponent(String(raw||''));}catch(e){n='';}return n.replace(/[^\p{L}\p{N} .,'!?:-]/gu,'').replace(/\s+/g,' ').trim().slice(0,max||40);}
+function teachParse(rest){const p=String(rest||'').split('~');return {ids:teachIds(p[0]),name:teachName(p[1]),due:/^\d{4}-\d{2}-\d{2}$/.test(p[2]||'')?p[2]:'',note:teachName(p[3],120)};}
+function teachDueText(d){if(!d)return '';const a=d.split('-').map(Number),dt=new Date(a[0],a[1]-1,a[2]);if(isNaN(dt))return '';return dt.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});}
+function teachPast(d){if(!d)return false;const a=d.split('-').map(Number),dt=new Date(a[0],a[1]-1,a[2]+1),n=new Date();return n>=dt;}
+function teachRest(){
+  const ids=[...(S.teach||new Set())].filter(x=>D.units[x]).sort((a,b)=>a-b),nm=teachName(S.teachName||''),due=/^\d{4}-\d{2}-\d{2}$/.test(S.teachDue||'')?S.teachDue:'',note=teachName(S.teachNote||'',120);
+  if(!ids.length)return '';
+  const p=[ids.join('.'),nm?encodeURIComponent(nm):'',due,note?encodeURIComponent(note):''];
+  while(p.length>1&&!p[p.length-1])p.pop();
+  return p.join('~');
+}
+function teachLink(){const r=teachRest();return r?location.origin+location.pathname+'#class-'+r:'';}
 function teachBar(){
-  const n=S.teach?S.teach.size:0,l=teachLink(),ids=[...(S.teach||new Set())].sort((a,b)=>a-b).join('.');
+  const n=S.teach?S.teach.size:0,l=teachLink(),r=teachRest(),ids=[...(S.teach||new Set())].sort((a,b)=>a-b).join('.');
   return '<p style="margin:0 0 10px"><b>'+n+'</b> lesson'+(n===1?'':'s')+' picked.</p>'+
-  (n?'<label for="teachLink" class="vh">Link for students</label><input class="fin" id="teachLink" readonly value="'+esc(l)+'" style="margin-bottom:10px"><div class="row"><button class="btn primary" data-act="teachcopy">Copy the link</button>'+(navigator.share?'<button class="btn" data-act="teachshare">Share</button>':'')+'<a class="btn" href="#teach-print-'+esc(ids)+'">Print a worksheet</a><a class="btn" href="'+esc('#class-'+l.split('#class-')[1])+'">See the student page</a><button class="btn" data-act="teachclear">Clear</button></div>':'<p class="muted" style="margin:0">Tick the lessons below to make a link.</p>');
+  (n?'<label for="teachLink" class="vh">Link for students</label><input class="fin" id="teachLink" readonly value="'+esc(l)+'" style="margin-bottom:10px"><div class="row"><button class="btn primary" data-act="teachcopy">Copy the link</button>'+(navigator.share?'<button class="btn" data-act="teachshare">Share</button>':'')+'<a class="btn" href="'+esc('#class-'+r)+'">See the student page</a></div><div class="row" style="margin-top:10px"><a class="btn" href="#teach-print-'+esc(ids)+'">Print a worksheet</a><a class="btn" href="'+esc('#teach-list-'+r)+'">Print the lesson list</a><button class="btn" data-act="teachclear">Clear</button></div>':'<p class="muted" style="margin:0">Pick lessons below to make a link.</p>');
 }
 const TEAK='grammar-daily-teach';
-function teachLoad(){S.teach=new Set();try{const o=JSON.parse(localStorage.getItem(TEAK)||'null');if(o&&Array.isArray(o.ids)){o.ids.forEach(x=>{if(D.units[x])S.teach.add(String(x));});if(S.teachName==null&&typeof o.name==='string')S.teachName=o.name.slice(0,40);}}catch(e){}}
-function teachSave(){try{if((S.teach&&S.teach.size)||S.teachName)localStorage.setItem(TEAK,JSON.stringify({ids:[...(S.teach||[])],name:S.teachName||''}));else localStorage.removeItem(TEAK);}catch(e){}}
+function teachLoad(){S.teach=new Set();try{const o=JSON.parse(localStorage.getItem(TEAK)||'null');if(o&&Array.isArray(o.ids)){o.ids.forEach(x=>{if(D.units[x])S.teach.add(String(x));});if(S.teachName==null&&typeof o.name==='string')S.teachName=o.name.slice(0,40);if(S.teachDue==null&&typeof o.due==='string')S.teachDue=o.due.slice(0,10);if(S.teachNote==null&&typeof o.note==='string')S.teachNote=o.note.slice(0,120);}}catch(e){}}
+function teachSave(){try{if((S.teach&&S.teach.size)||S.teachName||S.teachDue||S.teachNote)localStorage.setItem(TEAK,JSON.stringify({ids:[...(S.teach||[])],name:S.teachName||'',due:S.teachDue||'',note:S.teachNote||''}));else localStorage.removeItem(TEAK);}catch(e){}}
+function teachSync(){document.querySelectorAll('input[data-tid]').forEach(i=>{i.checked=S.teach.has(i.dataset.tid);});const b=$('#teachBar');if(b)b.innerHTML=teachBar();}
+function teachFree(){return D.sections.filter(s=>!s.prem);}
+function teachPick(kind,val){
+  S.teach=S.teach||new Set();
+  if(kind==='level'){teachFree().filter(s=>s.level===val).forEach(s=>s.units.forEach(id=>S.teach.add(String(id))));}
+  else if(kind==='mod'){const s=D.sections.find(x=>x.slug===val);if(s&&!s.prem){const all=s.units.every(id=>S.teach.has(String(id)));s.units.forEach(id=>{if(all)S.teach.delete(String(id));else S.teach.add(String(id));});}}
+  teachSave();teachSync();
+}
 function viewTeach(){
+  if(!isTeacher())return teachLocked();
   if(!S.teach)teachLoad();
+  const levels=[...new Set(teachFree().map(s=>s.level))];
   return '<div class="wrap"><div><h1>For teachers</h1><p class="muted" style="margin-top:8px">Pick lessons for your class and send one link. Students open it and see your list, with their own progress. Nobody needs an account, and you cannot see their answers: their progress stays on their own devices.</p></div>'+
-  '<section class="panel"><h2>Your list</h2><div class="row" style="margin-bottom:12px"><label for="teachName">Class name (optional)</label><input class="fin" id="teachName" maxlength="40" value="'+esc(S.teachName||'')+'" placeholder="For example: Room 4" style="max-width:260px"></div><div id="teachBar">'+teachBar()+'</div></section>'+
-  '<section class="panel"><h2>Lessons</h2>'+D.sections.filter(s=>!s.prem).map(s=>'<details class="tsec"><summary><b>'+esc(s.name)+'</b> <span class="muted">level '+esc(s.level)+', '+s.units.length+' lessons</span></summary><ul class="list" style="margin-top:8px">'+
-    s.units.map(id=>{const u=D.units[id];return '<li><label style="display:flex;gap:10px;align-items:center;cursor:pointer;width:100%"><input type="checkbox" data-tid="'+esc(id)+'"'+(S.teach.has(id)?' checked':'')+' style="width:20px;height:20px;flex:none"><span>'+esc(u.label)+': '+esc(u.title)+'</span></label></li>';}).join('')+'</ul></details>').join('')+'</section></div>';
+  '<section class="panel"><h2>1. Pick the lessons</h2><div class="row" style="margin-bottom:12px"><span class="muted">Quick pick a whole level:</span>'+levels.map(l=>'<button class="btn sm" data-act="teachlevel" data-lv="'+esc(l)+'">All of '+esc(l)+'</button>').join('')+'</div>'+
+  teachFree().map(s=>'<details class="tsec"><summary><b>'+esc(s.name)+'</b> <span class="muted">level '+esc(s.level)+', '+s.units.length+' lessons</span></summary><div class="row" style="margin:8px 0 0"><button class="btn sm" data-act="teachmod" data-slug="'+esc(s.slug)+'">Pick or clear this module</button></div><ul class="list" style="margin-top:8px">'+
+    s.units.map(id=>{const u=D.units[id];return '<li><label style="display:flex;gap:10px;align-items:center;cursor:pointer;width:100%"><input type="checkbox" data-tid="'+esc(id)+'"'+(S.teach.has(id)?' checked':'')+' style="width:20px;height:20px;flex:none"><span>'+esc(u.label)+': '+esc(u.title)+'</span></label></li>';}).join('')+'</ul></details>').join('')+'</section>'+
+  '<section class="panel"><h2>2. Add details for students (optional)</h2><div class="row" style="margin-bottom:12px"><label for="teachName">Class name</label><input class="fin" id="teachName" maxlength="40" value="'+esc(S.teachName||'')+'" placeholder="For example: Room 4" style="max-width:260px"></div>'+
+  '<div class="row" style="margin-bottom:12px"><label for="teachDue">Finish by</label><input class="fin" type="date" id="teachDue" value="'+esc(S.teachDue||'')+'" style="max-width:200px"></div>'+
+  '<div class="row"><label for="teachNote">A short note</label><input class="fin" id="teachNote" maxlength="120" value="'+esc(S.teachNote||'')+'" placeholder="For example: Do two lessons before Friday" style="max-width:420px"></div></section>'+
+  '<section class="panel"><h2>3. Share or print</h2><div id="teachBar">'+teachBar()+'</div></section></div>';
 }
 function viewClass(rest){
   const c=teachParse(rest);
   if(!c.ids.length)return '<div class="wrap"><h1>Lesson list</h1><p class="muted">This link has no lessons in it. Ask your teacher for the link again.</p><div class="row"><a class="btn" href="#home">Go to Home</a></div></div>';
-  const n=c.ids.filter(x=>P.learned[x]).length;
+  const n=c.ids.filter(x=>P.learned[x]).length,next=c.ids.find(x=>!P.learned[x]),late=c.due&&teachPast(c.due)&&n<c.ids.length;
   return '<div class="wrap"><div><span class="pill">From your teacher</span><h1 style="margin-top:8px">'+(c.name?esc(c.name)+': ':'')+'your lessons</h1><p class="muted" style="margin-top:8px">Your teacher picked these lessons. Open each one, then mark it learned at the end. Your progress is saved on your device. Your teacher cannot see it.</p></div>'+
-  '<section class="panel"><div class="sbar"><span><b>'+n+'</b> of '+c.ids.length+' learned</span></div><div class="bar" style="margin-top:8px"><i style="width:'+pct(n,c.ids.length)+'%"></i></div></section>'+
+  (c.due||c.note?'<section class="panel">'+(c.due?'<p style="margin:0"><b>'+(late?'This was due':'Finish by')+' '+esc(teachDueText(c.due))+'.</b></p>':'')+(c.note?'<p style="margin:'+(c.due?'8px':'0')+' 0 0">'+esc(c.note)+'</p>':'')+'</section>':'')+
+  '<section class="panel"><div class="sbar"><span><b>'+n+'</b> of '+c.ids.length+' learned</span>'+(next?'<a class="btn primary" href="#unit-'+next+'">'+(n?'Continue with':'Start with')+' Lesson '+esc(D.units[next].label.replace(/^Lesson\s*/i,''))+'</a>':'<span class="badge" style="background:var(--good)">All done</span>')+'</div><div class="bar" style="margin-top:8px"><i style="width:'+pct(n,c.ids.length)+'%"></i></div></section>'+
   '<ul class="list">'+c.ids.map(id=>{const u=D.units[id];return '<li><div class="main"><a class="t" href="#unit-'+id+'" style="text-decoration:none">'+esc(u.label)+': '+esc(u.title)+'</a><span class="muted">'+(P.learned[id]?'Learned':'Not learned yet')+'</span></div>'+(P.learned[id]?'<span class="badge" style="background:var(--good)">Learned</span>':'')+'<a class="btn sm" href="#unit-'+id+'">Open</a></li>';}).join('')+'</ul></div>';
 }
+function viewTeachList(rest){
+  if(!isTeacher())return teachLocked();
+  const c=teachParse(rest);
+  if(!c.ids.length)return viewTeach();
+  const link=location.origin+location.pathname+'#class-'+rest;
+  return '<div class="wrap"><div class="noprint"><div class="crumb"><a href="#teach">For teachers</a></div><h1 style="margin-top:8px">Lesson list</h1><p class="muted" style="margin-top:8px">A one-page handout for your class. Print it, or save it as a PDF from the print window.</p><div class="row"><button class="btn primary" data-act="print">Print</button><a class="btn" href="#teach">Back</a></div></div>'+
+  '<div class="wshead"><b>Grammar Daily</b>'+(c.name?', '+esc(c.name):'')+'</div>'+
+  '<section class="panel ws"><h2>Lessons to finish</h2>'+(c.due?'<p><b>Finish by '+esc(teachDueText(c.due))+'.</b></p>':'')+(c.note?'<p>'+esc(c.note)+'</p>':'')+
+  '<ol style="list-style:none;padding:0">'+c.ids.map(id=>{const u=D.units[id];return '<li style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="width:18px;height:18px;border:2px solid var(--ink);border-radius:3px;flex:none"></span><span>'+esc(u.label)+': '+esc(u.title)+'</span></li>';}).join('')+'</ol>'+
+  '<p class="muted" style="margin-top:16px">Open these lessons on a phone or computer at: <br><span style="word-break:break-all">'+esc(link)+'</span></p></section></div>';
+}
+function wsOpts(){S.ws=S.ws||{rule:true,lines:true,key:true};return S.ws;}
 function viewTeachPrint(rest){
+  if(!isTeacher())return teachLocked();
   const ids=teachIds(rest);
   if(!ids.length)return viewTeach();
-  let k=0;const key=[];
-  const body=ids.map(id=>{const u=D.units[id];return '<section class="panel ws"><h2>'+esc(u.label)+': '+esc(u.title)+'</h2><p>'+rich(u.t)+'</p><ul>'+u.e.map(e=>'<li>'+rich(e)+'</li>').join('')+'</ul><h3 style="margin-top:12px">Practice</h3><ol start="'+(k+1)+'">'+u.c.map(c=>{k++;key.push(k+'. '+c[1]);return '<li>'+esc(c[0].replace(/\[|\]/g,''))+'<div class="wsline"></div></li>';}).join('')+'</ol></section>';}).join('');
-  return '<div class="wrap"><div class="noprint"><div class="crumb"><a href="#teach">For teachers</a></div><h1 style="margin-top:8px">Worksheet</h1><p class="muted" style="margin-top:8px">Print this page, or save it as a PDF from the print window. The answers are on the last page.</p><div class="row"><button class="btn primary" data-act="print">Print</button><a class="btn" href="#teach">Back</a></div></div>'+
+  const o=wsOpts();let k=0;const key=[];
+  const body=ids.map(id=>{const u=D.units[id];return '<section class="panel ws"><h2>'+esc(u.label)+': '+esc(u.title)+'</h2>'+(o.rule?'<p>'+rich(u.t)+'</p><ul>'+u.e.map(e=>'<li>'+rich(e)+'</li>').join('')+'</ul>':'')+'<h3 style="margin-top:12px">Practice</h3><ol start="'+(k+1)+'">'+u.c.map(c=>{k++;key.push(k+'. '+c[1]);return '<li>'+esc(c[0].replace(/\[|\]/g,''))+(o.lines?'<div class="wsline"></div>':'')+'</li>';}).join('')+'</ol></section>';}).join('');
+  const opt=(n,t)=>'<label style="display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-ws="'+n+'"'+(o[n]?' checked':'')+' style="width:20px;height:20px;flex:none"><span>'+t+'</span></label>';
+  return '<div class="wrap"><div class="noprint"><div class="crumb"><a href="#teach">For teachers</a></div><h1 style="margin-top:8px">Worksheet</h1><p class="muted" style="margin-top:8px">Choose what to include, then print this page or save it as a PDF from the print window.</p>'+
+  '<div class="panel">'+opt('rule','Include the rule and examples')+opt('lines','Leave a line to write each answer')+opt('key','Add an answer page at the end')+'</div>'+
+  '<div class="row"><button class="btn primary" data-act="print">Print</button><a class="btn" href="#teach">Back</a></div></div>'+
   '<div class="wshead"><b>Grammar Daily</b>, Name: ____________________, Date: __________</div>'+body+
-  '<section class="panel ws wskey"><h2>Answers</h2><ul style="list-style:none;padding:0">'+key.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section></div>';
+  (o.key?'<section class="panel ws wskey"><h2>Answers</h2><ul style="list-style:none;padding:0">'+key.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+'</div>';
 }
 async function teachCopy(){
   const l=teachLink();if(!l)return;
@@ -1626,7 +1669,7 @@ function renderSide(){
   const cur=h.startsWith('unit-')?h.slice(5):null,curSec=h.startsWith('sec-')?h.slice(4):(cur&&D.units[cur]?D.units[cur].sec:null);
   const due=everyCard().filter(c=>isDue(c.id)).length;
   const pb=isPro()?'':' <span class="badge pr">Premium</span>';
-  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'],['premium','Premium'],['backup','Backup &amp; install'],['settings','Settings']];
+  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'+(isTeacher()?'':' <span class="badge pr">Premium</span>')],['premium','Premium'],['backup','Backup &amp; install'],['settings','Settings']];
   const NV={};nav.forEach(n=>{NV[n[0]]=n;});
   const lk1=n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>';
   const grp=(title,keys)=>(title?'<div class="navgrp">'+title+'</div>':'')+keys.map(k=>lk1(NV[k])).join('');
@@ -1676,6 +1719,7 @@ function route(keep,anim){
   else if(h==='level')html=viewLevel();
   else if(h==='speed')html=viewSpeed();
   else if(h.startsWith('teach-print-'))html=viewTeachPrint(h.slice(12));
+  else if(h.startsWith('teach-list-'))html=viewTeachList(h.slice(11));
   else if(h==='teach')html=viewTeach();
   else if(h.startsWith('class-'))html=viewClass(h.slice(6));
   else html=viewHome();
@@ -1773,7 +1817,9 @@ document.addEventListener('click',e=>{
     if(a==='spdagain'){clearInterval(S.spdTimer);S.spd=null;route();return;}
     if(a==='teachcopy'){teachCopy();return;}
     if(a==='teachshare'){const l=teachLink();if(l&&navigator.share)navigator.share({title:'Grammar Daily lessons',url:l}).catch(()=>{});return;}
-    if(a==='teachclear'){S.teach=new Set();teachSave();route(true);return;}
+    if(a==='teachclear'){S.teach=new Set();S.teachDue='';S.teachNote='';teachSave();route(true);return;}
+    if(a==='teachlevel'){teachPick('level',el.dataset.lv);return;}
+    if(a==='teachmod'){teachPick('mod',el.dataset.slug);return;}
     if(a==='print'){window.print();return;}
     if(a==='sodshare'){sodShare();return;}
     if(a==='xlgo'){xlGo(el.dataset.id);return;}
@@ -1835,7 +1881,8 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='addw'){e.preventDefault();const v=$('#neww').value.trim().toLowerCase().replace(/[^a-z'’-]/g,'').slice(0,40);if(v&&v!=='constructor'){P.words[v]=P.words[v]||{ctx:'',t:Date.now()};markDirty();route(true);}}
 });
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-tid]')){S.teach=S.teach||new Set();if(t.checked)S.teach.add(t.dataset.tid);else S.teach.delete(t.dataset.tid);teachSave();const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='teachName'){S.teachName=t.value.slice(0,40);teachSave();const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='teachName'||t.id==='teachDue'||t.id==='teachNote')){if(t.id==='teachName')S.teachName=t.value.slice(0,40);else if(t.id==='teachDue')S.teachDue=t.value.slice(0,10);else S.teachNote=t.value.slice(0,120);teachSave();const b=$('#teachBar');if(b)b.innerHTML=teachBar();}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-ws]')){wsOpts()[t.dataset.ws]=t.checked;route(true);}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sec')){if(d.open)S.open.add(d.dataset.slug);else S.open.delete(d.dataset.slug);}},true);
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
@@ -1914,7 +1961,7 @@ function proUnlock(raw){
   else toast('That code was not recognised. Codes look like GD-XXXX-XXXX-XXXX-XXXX. If yours is shorter, it is an old one: ask for a new code.');
 }
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-gopro]');if(a)closeTr();});
-const PROF=[['Mistakes notebook','Every question you miss is saved. See your weak spots by topic, then practise only those.'],
+const PROF=[['For teachers','Class links with a finish-by date, worksheets with answer pages, and printable lesson lists. Not included in the free 30-day unlock.'],['Mistakes notebook','Every question you miss is saved. See your weak spots by topic, then practise only those.'],
   ['Say it back','Say a sentence out loud and see which words came through clearly.'],
   ['Advanced grammar','Extra lessons at level B2, each with examples, cards and check-up questions.'],
   ['No daily limits','As many check-ups and online translations as you like.']];
