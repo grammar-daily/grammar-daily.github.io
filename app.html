@@ -232,12 +232,13 @@ background-color:var(--sheet);background-image:linear-gradient(var(--card-red),v
 .side{position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);transform:translateX(-102%);transition:transform .22s var(--ease);z-index:30;padding-top:20px;background:var(--bg)}
 .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
 .search{order:5;flex:1 1 100%;max-width:none}
-.tools{display:contents}
-.goal{order:3;margin-left:auto;padding:3px 10px 3px 6px;font-size:13px}
-#underBtn,#rateBtn{order:6}
-.top{gap:8px 10px}
-.brand{font-size:19px;gap:8px}
-.logo{width:30px;height:30px}
+.tools{order:6;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0;padding-bottom:2px;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools .chip{flex:none;white-space:nowrap}
+.goal{order:3;margin-left:auto;padding:3px 8px 3px 4px;font-size:12px;gap:4px}
+.top{gap:8px 8px}
+.brand{font-size:17px;gap:6px;min-width:0}
+.logo{width:28px;height:28px}
 .hero-in{grid-template-columns:minmax(0,1fr);gap:18px}
 .ringbig{grid-column:1;grid-row:2;width:104px;height:104px}.ringbig b{font-size:28px}
 .face{padding:68px 16px 24px;min-height:320px}
@@ -306,11 +307,11 @@ html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::vi
       <button id="acctBtn" class="chip" hidden>Sign in</button>
       <a id="setBtn" class="chip" href="#settings" title="Colours and animations">Settings</a>
       <button id="trBtn" class="chip" aria-haspopup="dialog" title="Translate a word or sentence between English and Russian">Translate</button>
-      <a href="#calendar" class="goal" id="goal" aria-label="0 / 20 min, study time today">
+    </div>
+    <a href="#calendar" class="goal" id="goal" aria-label="0 / 20 min, study time today">
         <svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><circle class="bg" cx="16" cy="16" r="12"/><circle class="fg" id="goalFg" cx="16" cy="16" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"/></svg>
         <span id="goalTxt">0 / 20 min</span>
       </a>
-    </div>
   </header>
   <nav class="side" id="side" aria-label="Modules and lessons"></nav>
   <main id="main" tabindex="-1"><div class="wrap load"><svg class="logo big" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo"/></svg><p class="muted">Loading lessons…</p></div></main>
