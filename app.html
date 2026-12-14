@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-Jk4QSxEgpJTOKMqPVdr5K8PXum8uYR0+/6GYCcsvKdc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-7WLFC0XgmjBOnz6V25Bcf3T8xn15Vt8klXHhMwkkIoo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -657,7 +657,7 @@ function calGrid(y,m,mini){
     if(k>tk)cls+=' future';else if(s>=g*60)cls+=' met';else if(k===tk)cls+=' ';else if(k>=P.start)cls+=s>0?' part':' miss';else cls+=' pre';
     if(k===tk)cls+=' today';if(!mini&&k===S.selDay)cls+=' sel';
     const lab=(k>tk||(k<P.start&&!s))?'':(s>0&&mins===0?'&lt;1m':mins+'m');
-    h+='<button class="'+cls+'" data-day="'+k+'" aria-label="'+d+' '+MON_L[m]+(k>tk?'':', '+(s>0&&mins===0?'less than 1 minute':mins===1?'1 minute':mins+' minutes'))+(k===tk?', today':'')+'">'+d+'<span class="mm">'+lab+'</span></button>';
+    h+='<button class="'+cls+'" data-day="'+k+'">'+d+'<span class="vh"> '+MON_L[m]+(k>tk?'':', '+(s>0&&mins===0?'less than 1 minute':mins===1?'1 minute':mins+' minutes'))+(k===tk?', today':'')+'</span><span class="mm" aria-hidden="true">'+lab+'</span></button>';
   }
   return '<div class="cal'+(mini?'':'')+'">'+h+'</div>';
 }
