@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-Zu4onoZmxRp3aD6QtbtjezLHusle6xpBN8ZRml52e5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-/RYaN+9I8Y8ka3L6YL/6KJH4qAvsmh3VfLpED6iPeU4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <script src="settings.js"></script>
 <meta name="robots" content="noindex">
@@ -64,6 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav1 a[aria-current="page"]{color:var(--accent)}
 .badge{background:var(--accent);color:var(--on-accent);border-radius:3px;font-size:12px;padding:1px 7px;font-weight:700}
 .badge.pr{background:transparent;color:var(--muted);border:1px solid var(--edge);font-size:11px;padding:0 6px;margin-left:6px}
+.navgrp{font:700 13px var(--sans);color:var(--muted);padding:14px 12px 4px}
 .navhead{font:700 15px var(--serif);color:var(--ink);padding:8px 12px;border-top:1px solid var(--line);margin-top:4px}
 .side details{border-radius:4px}
 .side summary{cursor:pointer;min-height:40px;padding:6px 12px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;font-weight:700}
@@ -302,8 +303,8 @@ html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::vi
       <div id="results" class="results" hidden></div>
     </div>
     <div class="tools">
-      <button id="underBtn" class="chip" aria-pressed="true" title="Underline the key words in each lesson">Underline key words</button>
-      <button id="rateBtn" class="chip" title="Change how fast words are read aloud">Voice speed 1x</button>
+      <button id="underBtn" class="chip" hidden aria-pressed="true" title="Underline the key words in each lesson">Underline key words</button>
+      <button id="rateBtn" class="chip" hidden title="Change how fast words are read aloud">Voice speed 1x</button>
       <button id="acctBtn" class="chip" hidden>Sign in</button>
       <a id="setBtn" class="chip" href="#settings" title="Colours and animations">Settings</a>
       <button id="trBtn" class="chip" aria-haspopup="dialog" title="Translate a word or sentence between English and Russian">Translate</button>
@@ -683,7 +684,7 @@ function viewHome(){
   const mon=now.toLocaleString('en',{month:'long',year:'numeric'});
   return '<div class="wrap">'+
   '<section class="hero"><div class="hero-in"><div class="ringbig'+(r.s>=g*60?' done':'')+'" id="ringbig"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="'+(2*Math.PI*52).toFixed(1)+'" stroke-dashoffset="'+(2*Math.PI*52*(1-f)).toFixed(1)+'"/></svg><b><span class="n">'+Math.floor(r.s/60)+'</span><small>of '+g+' min</small></b></div>'+
-  '<div class="hero-text"><div class="eyebrow">'+esc(dateStr)+'</div><h1>'+g+' minutes a day</h1><p><span id="todayTxt">'+Math.floor(r.s/60)+' of '+g+' minutes done today</span>. Streak: <b>'+streak()+'</b> day'+(streak()===1?'':'s')+'. The timer counts while you click, tap, type or scroll, and pauses after one idle minute.</p><div class="row"><a class="btn primary" href="#cards-today">Start today\'s review</a><a class="btn" href="#calendar">Open calendar</a></div></div>'+
+  '<div class="hero-text"><div class="eyebrow">'+esc(dateStr)+'</div><h1>'+g+' minutes a day</h1><p><span id="todayTxt">'+Math.floor(r.s/60)+' of '+g+' minutes done today</span>. Streak: <b>'+streak()+'</b> day'+(streak()===1?'':'s')+'.</p><div class="row"><a class="btn primary" href="#cards-today">Start today\'s review</a><a class="btn" href="#calendar">Open calendar</a></div></div>'+
   '</div></section>'+
   (learnedN?'':'<section class="panel tip"><div class="sbar"><span><b>New here?</b> Ten quick questions show which lesson fits your level, and the two-minute tour shows what each button does.</span><span class="row"><a class="btn sm primary" href="#level">Level test</a><a class="btn sm" href="#how">How to use</a></span></div></section>')+
   sodPanel()+
@@ -935,6 +936,9 @@ function viewSettings(){
   radio('theme','auto','Match my device','Follows the light or dark setting of your phone or computer.',th==='auto')+
   radio('theme','light','Light','Dark ink on paper.',th==='light')+
   radio('theme','dark','Dark','Light ink on a dark background.',th==='dark')+'</fieldset></section>'+
+  '<section class="panel"><h2>Reading</h2>'+
+  '<label class="sopt"><input type="checkbox" data-reading="key"'+(P.key?' checked':'')+'><span><b>Underline key words</b><span class="muted">Marks the important words in each lesson.</span></span></label>'+
+  '<div class="sopt" style="cursor:default"><span><b>Voice speed</b><span class="muted">How fast words are read aloud. Now '+P.rate+'x.</span></span><button class="btn sm" data-act="setrate" style="margin-left:auto">Change speed</button></div></section>'+
   '<section class="panel"><h2>Animations</h2><p class="muted">'+(reduced?'Your device asks for less motion, so the big animations stay off whatever you pick here.':'Choose a style, or switch each animation on or off below.')+'</p>'+
   '<fieldset class="optset"><legend class="sr">Animation style</legend>'+
   radio('preset','full','All animations','The headline, the pen, the scrolling sentence, page turns and card tilt.',pre==='full')+
@@ -948,6 +952,14 @@ function viewSettings(){
   sw('tilt','Card tilt and shine','Cards and buttons lean toward your mouse. Mouse only.')+'</div></section>'+
   '<section class="panel"><div class="row"><button class="btn" data-act="setreset">Reset to the defaults</button></div></section></div>';
 }
+document.addEventListener('change',e=>{
+  const r=e.target&&e.target.matches&&e.target.matches('input[data-reading="key"]');
+  if(r){$('#underBtn').click();}
+});
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest?e.target.closest('[data-act="setrate"]'):null;
+  if(b){$('#rateBtn').click();if(location.hash==='#settings')route(true);}
+});
 document.addEventListener('change',e=>{
   const G=window.GDSettings,t=e.target;if(!G||!t||!t.closest)return;
   if(t.matches('input[data-setting="theme"]'))G.set('theme',t.value);
@@ -1456,7 +1468,7 @@ function nudgeText(){
 }
 function nudgeHtml(h){
   if(!D||!nudgeOn()||S.nudgeOff)return '';
-  if(h.startsWith('cards-')||h.startsWith('quiz-')||h==='verbs-test')return '';
+  if(h==='home'||h==='settings'||h.startsWith('cards-')||h.startsWith('quiz-')||h==='verbs-test')return '';
   const r=todayRec();if(r.s>=(r.g||P.goal)*60)return '';
   const nu=nextUnit(),due=everyCard().filter(c=>isDue(c.id)).length;
   const go=due?'#cards-today':nu?'#unit-'+nu:'#read';
@@ -1605,7 +1617,10 @@ function renderSide(){
   const due=everyCard().filter(c=>isDue(c.id)).length;
   const pb=isPro()?'':' <span class="badge pr">Premium</span>';
   const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'],['premium','Premium'],['backup','Backup &amp; install'],['settings','Settings']];
-  $('#side').innerHTML='<div class="nav1">'+nav.map(n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>').join('')+'</div><div class="navhead">Lessons</div>'+
+  const NV={};nav.forEach(n=>{NV[n[0]]=n;});
+  const lk1=n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>';
+  const grp=(title,keys)=>(title?'<div class="navgrp">'+title+'</div>':'')+keys.map(k=>lk1(NV[k])).join('');
+  $('#side').innerHTML='<div class="nav1">'+grp('',['home'])+grp('Practise',['cards','read','quiz','verbs','speed','speak'])+grp('My progress',['level','calendar','words','mistakes'])+grp('More',['how','teach','premium','backup','settings'])+'</div><div class="navhead">Lessons</div>'+
   D.sections.map(sec=>{const lk=sec.prem&&!isPro();const n=sec.units.filter(u=>P.learned[u]).length;const op=S.open.has(sec.slug)||sec.slug===curSec;
     return '<details class="sec hue" style="--h:'+hueOf(sec.slug)+'" data-slug="'+sec.slug+'"'+(op?' open':'')+'><summary><span class="nm"><i class="dot"></i>'+esc(sec.name)+'</span><span class="count">'+(lk?'Premium':n+'/'+sec.units.length)+'</span></summary><ul>'+(lk?'<li><a href="#sec-'+sec.slug+'"><span class="num"></span><span>See what is inside</span></a></li>':sec.units.map(id=>{const u=D.units[id];return '<li><a href="#unit-'+id+'"'+(id===cur?' aria-current="page"':'')+'><span class="num">'+esc(id)+'</span><span>'+esc(u.title)+'</span>'+(P.learned[id]?'<span class="ck">'+IC.ck+'</span>':'')+'</a></li>';}).join(''))+'</ul></details>';}).join('')+'<div class="sidefoot"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="cookies.html">Cookies</a><a href="licenses.html">Licences</a><a href="accessibility.html">Accessibility</a></div>';
 }
