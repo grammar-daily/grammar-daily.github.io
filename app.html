@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-kbQpIVWAQ1YpZFZM0/swAO/EE54G4Cc53UNaog8BMhE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-Zu4onoZmxRp3aD6QtbtjezLHusle6xpBN8ZRml52e5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
+<script src="settings.js"></script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grammar Daily: study app</title>
@@ -276,6 +277,15 @@ background-color:var(--sheet);background-image:linear-gradient(var(--card-red),v
 @starting-style{.trdlg[open]{opacity:0;transform:translateY(8px)}.trdlg[open]::backdrop{opacity:0}}
 }
 @media print{.top,.side,#scrim,#nudge,.noprint,.toast,#gdNotice,#trDlg{display:none!important}.app{display:block;height:auto}main{overflow:visible;padding:0;background:none}html,body{height:auto;background:#fff;color:#000}.panel{border:0;padding:0 0 12px;break-inside:avoid-page}.wshead{display:block;margin-bottom:16px}.wskey{break-before:page}}
+
+.optset{border:0;margin:0;padding:0}
+.sopt{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer}
+.sopt:first-child{border-top:0}
+.sopt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.sopt b{display:block;font-weight:700}
+.sopt .muted{display:block;font-size:.95em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::view-transition-new(root),html[data-fx-turn="off"]::view-transition-old(page),html[data-fx-turn="off"]::view-transition-new(page){animation:none!important}
 </style>
 </head>
 <body>
@@ -909,6 +919,43 @@ document.addEventListener('click',e=>{
   const el=e.target.closest&&e.target.closest('[data-act="cons-off"]');if(!el)return;
   consentSet(el.dataset.k,false);toast('Permission taken back.');route(true);
 });
+/* ---------- settings: theme and animations (saved on this device) ---------- */
+function viewSettings(){
+  const G=window.GDSettings;
+  if(!G)return '<div class="wrap"><div><h1>Settings</h1><p class="muted" style="margin-top:8px">Settings could not load. Reload the page and try again.</p></div></div>';
+  const th=G.get('theme')||'auto',pre=G.current();
+  const radio=(name,val,label,hint,on)=>'<label class="sopt"><input type="radio" name="'+name+'" value="'+val+'" data-setting="'+name+'"'+(on?' checked':'')+'><span><b>'+label+'</b><span class="muted">'+hint+'</span></span></label>';
+  const sw=(k,label,hint)=>'<label class="sopt"><input type="checkbox" data-fx="'+k+'"'+(G.get(k)===0?'':' checked')+'><span><b>'+label+'</b><span class="muted">'+hint+'</span></span></label>';
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return '<div class="wrap"><div><h1>Settings</h1><p class="muted" style="margin-top:8px">These choices are saved on this device and apply to the whole site.</p></div>'+
+  '<section class="panel"><h2>Colours</h2><fieldset class="optset"><legend class="sr">Colour theme</legend>'+
+  radio('theme','auto','Match my device','Follows the light or dark setting of your phone or computer.',th==='auto')+
+  radio('theme','light','Light','Dark ink on paper.',th==='light')+
+  radio('theme','dark','Dark','Light ink on a dark background.',th==='dark')+'</fieldset></section>'+
+  '<section class="panel"><h2>Animations</h2><p class="muted">'+(reduced?'Your device asks for less motion, so the big animations stay off whatever you pick here.':'Choose a style, or switch each animation on or off below.')+'</p>'+
+  '<fieldset class="optset"><legend class="sr">Animation style</legend>'+
+  radio('preset','full','All animations','The headline, the pen, the scrolling sentence, page turns and card tilt.',pre==='full')+
+  radio('preset','calm','Calm','Only the opening headline and the pen. No scroll scene, page turns or tilt.',pre==='calm')+
+  radio('preset','off','None','Everything holds still.',pre==='off')+
+  (pre==='custom'?'<p class="muted" style="padding:8px 0 0">You have a custom mix set below.</p>':'')+'</fieldset>'+
+  '<div class="optset" style="margin-top:12px">'+
+  sw('intro','Opening headline and pen','On the home page, the letters spring in and a pen corrects a sentence.')+
+  sw('scroll','Scrolling sentence','On the home page, a sentence flies together and is corrected as you scroll.')+
+  sw('turn','Page turns','Screens turn like the pages of a book when you move between them.')+
+  sw('tilt','Card tilt and shine','Cards and buttons lean toward your mouse. Mouse only.')+'</div></section>'+
+  '<section class="panel"><div class="row"><button class="btn" data-act="setreset">Reset to the defaults</button></div></section></div>';
+}
+document.addEventListener('change',e=>{
+  const G=window.GDSettings,t=e.target;if(!G||!t||!t.closest)return;
+  if(t.matches('input[data-setting="theme"]'))G.set('theme',t.value);
+  else if(t.matches('input[data-setting="preset"]')){G.preset(t.value);if(location.hash==='#settings')route(true);}
+  else if(t.matches('input[data-fx]')){G.set(t.getAttribute('data-fx'),t.checked?undefined:0);if(location.hash==='#settings')route(true);}
+});
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest?e.target.closest('[data-act="setreset"]'):null;
+  if(b&&window.GDSettings){window.GDSettings.reset();route(true);toast('Settings reset.');}
+});
+
 function viewBackup(){
   const dayN=Object.keys(P.days).filter(k=>P.days[k].s>0).length,cardN=Object.keys(P.cards).length;
   return '<div class="wrap"><div><h1>Backup &amp; install</h1><p class="muted" style="margin-top:8px">'+(acctOn()?'Your progress is saved in this browser on this device, and in your account if you sign in.':'There is no account. Your progress is saved in this browser on this device.')+' Save a backup file now and then, so you can restore it on a new phone or after clearing your browser.</p></div>'+
@@ -1033,7 +1080,7 @@ function viewHow(){
   '<li><span><b>Access code?</b> Enter it on the Premium page to unlock Premium.</span></li></ul><div class="row" style="margin-top:12px">'+go('#premium','See Premium')+'</div></section></div>';
 }
 function setTitle(h){
-  const T={level:'Level test',speed:'Speed round',teach:'For teachers',how:'How to use',cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
+  const T={level:'Level test',speed:'Speed round',teach:'For teachers',how:'How to use',cards:'Flashcards',verbs:'Verbs',calendar:'Study calendar',words:'My words',backup:'Backup and install',settings:'Settings',read:'Read and listen',quiz:'Check-ups',premium:'Premium',mistakes:'Mistakes notebook',speak:'Say it back',account:'Account','verbs-irr':'Irregular verbs','verbs-test':'Verb test'};
   let t='';
   if(h.startsWith('unit-')&&D.units[h.slice(5)]){const u=D.units[h.slice(5)];t=u.label+': '+u.title;}
   else if(h.startsWith('sec-')){const m=D.sections.find(x=>x.slug===h.slice(4));if(m)t=m.name;}
@@ -1554,7 +1601,7 @@ function renderSide(){
   const cur=h.startsWith('unit-')?h.slice(5):null,curSec=h.startsWith('sec-')?h.slice(4):(cur&&D.units[cur]?D.units[cur].sec:null);
   const due=everyCard().filter(c=>isDue(c.id)).length;
   const pb=isPro()?'':' <span class="badge pr">Premium</span>';
-  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'],['premium','Premium'],['backup','Backup &amp; install']];
+  const nav=[['home','Home'],['how','How to use'],['cards','Flashcards'+(due?' <span class="badge">'+due+'</span>':'')],['read','Read &amp; listen'],['quiz','Check-ups'],['level','Level test'],['speed','Speed round'],['verbs','Verbs'],['calendar','Calendar'],['words','My words'],['mistakes','Mistakes notebook'+pb],['speak','Say it back'+pb],['teach','For teachers'],['premium','Premium'],['backup','Backup &amp; install'],['settings','Settings']];
   $('#side').innerHTML='<div class="nav1">'+nav.map(n=>'<a href="#'+n[0]+'"'+((h===n[0]||(n[0]==='verbs'&&h.startsWith('verbs-'))||(n[0]==='cards'&&h.startsWith('cards-'))||(n[0]==='read'&&h.startsWith('read-'))||(n[0]==='quiz'&&h.startsWith('quiz-')))?' aria-current="page"':'')+'>'+n[1]+'</a>').join('')+'</div><div class="navhead">Lessons</div>'+
   D.sections.map(sec=>{const lk=sec.prem&&!isPro();const n=sec.units.filter(u=>P.learned[u]).length;const op=S.open.has(sec.slug)||sec.slug===curSec;
     return '<details class="sec hue" style="--h:'+hueOf(sec.slug)+'" data-slug="'+sec.slug+'"'+(op?' open':'')+'><summary><span class="nm"><i class="dot"></i>'+esc(sec.name)+'</span><span class="count">'+(lk?'Premium':n+'/'+sec.units.length)+'</span></summary><ul>'+(lk?'<li><a href="#sec-'+sec.slug+'"><span class="num"></span><span>See what is inside</span></a></li>':sec.units.map(id=>{const u=D.units[id];return '<li><a href="#unit-'+id+'"'+(id===cur?' aria-current="page"':'')+'><span class="num">'+esc(id)+'</span><span>'+esc(u.title)+'</span>'+(P.learned[id]?'<span class="ck">'+IC.ck+'</span>':'')+'</a></li>';}).join(''))+'</ul></details>';}).join('')+'<div class="sidefoot"><a href="index.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="cookies.html">Cookies</a><a href="licenses.html">Licences</a><a href="accessibility.html">Accessibility</a></div>';
@@ -1584,6 +1631,7 @@ function route(keep,anim){
   else if(h==='calendar')html=viewCalendar();
   else if(h==='words')html=viewWords();
   else if(h==='backup')html=viewBackup();
+  else if(h==='settings')html=viewSettings();
   else if(h==='quiz')html=viewQuizHub();
   else if(h.startsWith('quiz-'))html=viewQuiz(h.slice(5));
   else if(h==='read')html=viewReadHub();
@@ -1615,7 +1663,7 @@ function applySettings(){
 }
 
 /* ---------- search ---------- */
-const PAGES=[['#level','Level test','level test placement which lesson start where to begin'],['#speed','Speed round','speed round right wrong timer game fast'],['#teach','For teachers','teacher teachers class classroom share list print worksheet'],['#how','How to use','how to use help guide tour start'],['#cards','Flashcards','flashcards cards review'],['#quiz','Check-ups','check-ups checkup quiz test'],['#read','Read and listen','read listen reading listening story'],['#verbs','Verbs','verbs irregular phrasal'],['#mistakes','Mistakes notebook','mistakes notebook errors wrong answers'],['#words','My words','my words vocabulary saved'],['#calendar','Study calendar','calendar streak days history'],['#backup','Backup and install','backup install export import settings offline app'],['#premium','Premium','premium plan price access code'],['#account','Account','account sign in log in email']];
+const PAGES=[['#level','Level test','level test placement which lesson start where to begin'],['#speed','Speed round','speed round right wrong timer game fast'],['#teach','For teachers','teacher teachers class classroom share list print worksheet'],['#how','How to use','how to use help guide tour start'],['#cards','Flashcards','flashcards cards review'],['#quiz','Check-ups','check-ups checkup quiz test'],['#read','Read and listen','read listen reading listening story'],['#verbs','Verbs','verbs irregular phrasal'],['#mistakes','Mistakes notebook','mistakes notebook errors wrong answers'],['#words','My words','my words vocabulary saved'],['#calendar','Study calendar','calendar streak days history'],['#backup','Backup and install','backup install export import settings offline app'],['#settings','Settings','settings theme dark mode light mode animations motion appearance'],['#premium','Premium','premium plan price access code'],['#account','Account','account sign in log in email']];
 function search(q){
   q=q.trim().toLowerCase();const box=$('#results');
   if(q.length<2){box.hidden=true;return;}

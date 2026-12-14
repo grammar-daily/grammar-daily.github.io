@@ -2,13 +2,15 @@
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5QwrwzZ+DvGPv/wLFbrZDNe5aBEQXJxCUn/F93Pw/P8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta charset="utf-8">
+<script src="settings.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page not found · Grammar Daily</title>
 <meta name="theme-color" content="#FBFBF9">
 <style>
 :root{--bg:#FBFBF9;--ink:#16181B;--muted:#585C63;--line:#D9D8D1;--accent:#1C4DB5;--on-accent:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#121416;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:700px;margin:0 auto;padding:0 24px}header{padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;font:600 21px Georgia,"Times New Roman",serif}
 h1{font:600 clamp(32px,6vw,48px)/1.1 Georgia,"Times New Roman",serif;margin:40px 0 12px}.muted{color:var(--muted)}

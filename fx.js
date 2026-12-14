@@ -25,6 +25,7 @@
     }
   }
   document.addEventListener('pointermove',function(e){
+    if(document.documentElement.getAttribute('data-fx-tilt')==='off'){if(over){rest(over);over=null;}return;}
     px=e.clientX;py=e.clientY;
     var t=e.target&&e.target.closest?e.target.closest(TILT):null;
     if(t!==over){if(over)rest(over);over=t;}

@@ -2,6 +2,7 @@
 <html lang="en">
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta charset="utf-8">
+<script src="settings.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grammar Daily: learn English grammar in 20 minutes a day</title>
 <meta name="description" content="Short English grammar lessons, smart flashcards, irregular verbs, read-aloud texts and a translator. Free, works offline on your phone, no account needed.">
@@ -32,7 +33,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{--bg:#FBFBF9;--sheet:#FFFFFF;--fill:#F1F1ED;--ink:#16181B;--muted:#585C63;--line:#D9D8D1;--accent:#1C4DB5;--on-accent:#FFFFFF;--mark:#FFE16B;--pen:#B42318;--good:#17663F;
 --serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121416;--sheet:#1A1D20;--fill:#212528;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;--mark:rgba(255,214,64,.36);--pen:#FF9288;--good:#6FD3A0;color-scheme:dark}}@view-transition{navigation:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--sheet:#1A1D20;--fill:#212528;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;--mark:rgba(255,214,64,.36);--pen:#FF9288;--good:#6FD3A0;color-scheme:dark;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--sheet:#1A1D20;--fill:#212528;--ink:#ECECE7;--muted:#A5A9AF;--line:#34383D;--accent:#8CAEFF;--on-accent:#101418;--mark:rgba(255,214,64,.36);--pen:#FF9288;--good:#6FD3A0;color-scheme:dark;color-scheme:dark}@view-transition{navigation:auto}
 @keyframes turn-out{to{transform:perspective(2400px) rotateY(-100deg);filter:brightness(.6)}}
 @keyframes turn-under{from{filter:brightness(.78);transform:scale(.985)}}
 ::view-transition-old(root){animation:turn-out .62s cubic-bezier(.65,0,.3,1) both;transform-origin:0 50%;z-index:2;mix-blend-mode:normal}
@@ -200,6 +202,13 @@ footer a{display:inline-block;padding:8px 0;text-underline-offset:3px}
 .band{padding-top:72px}
 }
 @media (max-width:480px){.btn{width:100%}.nav ul a.btn.primary{width:auto}.nav{gap:10px}.brand{font-size:19px}.sheet{padding:20px 18px 18px}.sheet p{font-size:19px}.sheet .st{font-size:21px}.cta{display:grid}}
+
+html[data-fx-intro="off"] :is(.hc,.pen,.x,.fxs text,.fxs .car,.sheet mark){animation:none}
+html[data-fx-scroll="off"] .demo{margin-inline:0!important}
+html[data-fx-scroll="off"] .demo-track{height:auto!important}
+html[data-fx-scroll="off"] .demo-pin{position:static!important;height:auto!important;min-height:0!important;padding:56px 0!important;background:none!important}
+html[data-fx-scroll="off"] .demo :is(.demo-pin,.demo-h,.dw,.dstrike,.dfix,.dmark,.demo-rule){animation:none!important}
+html[data-fx-turn="off"]::view-transition-old(root),html[data-fx-turn="off"]::view-transition-new(root),html[data-fx-turn="off"]::view-transition-old(page),html[data-fx-turn="off"]::view-transition-new(page){animation:none!important}
 </style>
 </head>
 <body>
@@ -351,7 +360,7 @@ footer a{display:inline-block;padding:8px 0;text-underline-offset:3px}
   <div class="wrap">
     <p>Grammar Daily is run by Alex, based in the United States. It is an independent project and is not connected to any publisher, school or exam body.</p>
     <ul>
-      <li><a href="app.html#home">Open the app</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li><li><a href="cookies.html">Cookies and storage</a></li><li><a href="licenses.html">Licences</a></li><li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="app.html#home">Open the app</a></li><li><a href="app.html#settings">Settings</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li><li><a href="cookies.html">Cookies and storage</a></li><li><a href="licenses.html">Licences</a></li><li><a href="accessibility.html">Accessibility</a></li>
     </ul>
   </div>
 </footer>
