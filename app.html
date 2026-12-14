@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-7WLFC0XgmjBOnz6V25Bcf3T8xn15Vt8klXHhMwkkIoo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUJbyWNpjBD11qEcvyHmLWBIpdkzz3RGWfQJMAZKRe8=' 'sha256-fMHw0vTGcKH/HDhl+081TGU1z9pFoDm+7WRrpiqbnuo=' 'sha256-OilXTd3lTlnm3SWSPZYJYPcu2MWJp9+zO6Srk0q4spQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://fabstyxgahphwzvxstbj.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'"><script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(e){}}</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1300,7 +1300,7 @@ async function sodShare(){
     for(const line of lines){let x=90;for(const t of line){const w=g.measureText(t.w).width;g.fillStyle=t.k?'#FFC24A':'#FFFFFF';g.fillText(t.w,x,y);if(t.k&&!/^\s+$/.test(t.w))g.fillRect(x,y+size*0.14,w,Math.max(4,size*0.07));x+=w;}y+=lh;}
     g.fillStyle='rgba(255,255,255,.8)';g.font='400 32px "Atkinson Hyperlegible",sans-serif';g.fillText((u.label+': '+u.title).slice(0,52),90,H-150);
     g.fillStyle='#FFFFFF';g.font='800 40px "Bricolage Grotesque",sans-serif';g.fillText('Grammar Daily',90,H-90);
-    g.fillStyle='rgba(255,255,255,.8)';g.font='400 30px "Atkinson Hyperlegible",sans-serif';const site=location.host||'grammar-daily.github.io',sw=g.measureText(site).width;g.fillText(site,W-90-sw,H-90);
+    g.fillStyle='rgba(255,255,255,.8)';g.font='400 30px "Atkinson Hyperlegible",sans-serif';const site=location.host||'grammardaily.app',sw=g.measureText(site).width;g.fillText(site,W-90-sw,H-90);
     const name='grammar-daily-'+today()+'.png';
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     if(blob&&typeof File==='function'&&navigator.canShare){const f=new File([blob],name,{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sentence of the day'});}catch(e){}return;}}

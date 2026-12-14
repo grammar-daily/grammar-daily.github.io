@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://grammar-daily.github.io/sitemap.xml
+Sitemap: https://grammardaily.app/sitemap.xml

@@ -15,8 +15,8 @@ Never put a secret key (anything starting with `sk_`, `rk_` or `whsec_`, or Supa
 ## 3. Make the product and the Payment Link
 - Product catalog > Add product. Name: Grammar Daily Premium. Price: 4.99 USD, **Recurring, Monthly**. Tax code: a software-as-a-service or online-learning code that fits (Stripe suggests them).
 - Payment Links > New. Choose that price. Turn on **Managed Payments** for the link.
-- After payment: choose "Don't show confirmation page", redirect to `https://grammar-daily.github.io/app.html#premium`.
-- Settings > Checkout: add your Terms (`https://grammar-daily.github.io/terms.html`) and Privacy (`https://grammar-daily.github.io/privacy.html`) links.
+- After payment: choose "Don't show confirmation page", redirect to `https://grammardaily.app/app.html#premium`.
+- Settings > Checkout: add your Terms (`https://grammardaily.app/terms.html`) and Privacy (`https://grammardaily.app/privacy.html`) links.
 - Copy the link. It looks like `https://buy.stripe.com/...`.
 
 ## 4. Add the database table
